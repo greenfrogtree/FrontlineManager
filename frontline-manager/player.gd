@@ -1,0 +1,87 @@
+extends CharacterBody2D
+
+# =========================
+# CONFIG / TUNING VARIABLES
+# =========================
+@export var speed: float = 70.0
+@export var accel: float = 600.0
+@export var friction: float = 300.0
+@export var squash_frequency: float = 0.2
+
+# =========================
+# STATE VARIABLES
+# =========================
+var input_dir: Vector2 = Vector2.ZERO
+var squashing: bool = false
+
+# =========================
+# NODE REFERENCES
+# =========================
+@export var sprite: Sprite2D
+@export var hitbox: CollisionShape2D
+
+# =========================
+# GODOT CALLBACKS
+# =========================
+func _ready() -> void:
+	set_collision_layer_value(1, true)
+func _process(delta: float) -> void:
+	input_dir = get_movement_input()
+
+	# Flip sprite based on horizontal movement
+	if input_dir.x > 0:
+		sprite.flip_h = true
+	elif input_dir.x < 0:
+		sprite.flip_h = false
+
+	# Apply friction when no input
+	if input_dir == Vector2.ZERO:
+		if velocity.length() > friction * delta:
+			velocity -= velocity.normalized() * friction * delta
+		else:
+			velocity = Vector2.ZERO
+	else:
+		# Accelerate toward movement direction
+		velocity += input_dir * accel * delta
+		velocity = velocity.limit_length(speed)
+
+	# Squash & stretch animation trigger
+	if velocity.length() > 0 and not squashing:
+		stretch_and_squash()
+	elif input_dir.length() == 0:
+		reset_squash()
+
+	move_and_slide()
+
+# =========================
+# INPUT
+# =========================
+func get_movement_input() -> Vector2:
+	var dir := Vector2.ZERO
+	dir.x = int(Input.is_action_pressed("right")) - int(Input.is_action_pressed("left"))
+	dir.y = int(Input.is_action_pressed("down")) - int(Input.is_action_pressed("up"))
+	return dir.normalized()
+
+# =========================
+# ANIMATION
+# =========================
+func stretch_and_squash() -> void:
+	squashing = true
+
+	var squash_tween = create_tween()
+	
+	squash_tween.tween_property(sprite, "scale", Vector2(0.9, 1.2), squash_frequency)
+	
+	await get_tree().create_timer(squash_frequency).timeout
+	squash_tween = create_tween()
+	squash_tween.tween_property(sprite,"scale", Vector2(1.2, 0.9), squash_frequency)
+
+	await get_tree().create_timer(squash_frequency).timeout
+
+	squashing = false
+	squash_tween.kill()
+func reset_squash() -> void:
+	var squash_tween := create_tween()
+	squash_tween.tween_property(sprite, "scale", Vector2.ONE, squash_frequency / 4)
+	await get_tree().create_timer(squash_frequency/4).timeout
+	squash_tween.kill()
