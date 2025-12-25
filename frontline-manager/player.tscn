@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://b3ufs2njognn"]
+[gd_scene load_steps=5 format=3 uid="uid://b3ufs2njognn"]
 
 [ext_resource type="Texture2D" uid="uid://hmg8akffkiqo" path="res://icon.svg" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://dx688annnmucy" path="res://player.gd" id="1_onrkg"]
@@ -6,6 +6,9 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i3pqv"]
 radius = 21.0
 height = 62.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
+radius = 142.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" node_paths=PackedStringArray("sprite", "hitbox")]
 script = ExtResource("1_onrkg")
@@ -23,3 +26,8 @@ shape = SubResource("CapsuleShape2D_i3pqv")
 position = Vector2(0, -1.9073486e-06)
 scale = Vector2(0.34375, 0.49999994)
 texture = ExtResource("1_4flbx")
+
+[node name="Pickup" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pickup"]
+shape = SubResource("CircleShape2D_onrkg")
