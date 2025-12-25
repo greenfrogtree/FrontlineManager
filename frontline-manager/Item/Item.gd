@@ -1,5 +1,7 @@
 extends Node2D
 var pickup_object
+
+
 @export var object_name: String
 @export var value: int = 1
 @export var id: int
@@ -28,11 +30,9 @@ func _process(delta):
 		if taken and swung_out:
 			die()
 
-func _on_area_2d_area_entered(area):
-	if area.is_in_group("canPickUp") and !picked_up:
-		print(swung_out)
+func pick_up(object):
 		picked_up = true
-		pickup_object=area.object_root
+		pickup_object=object
 		var movement_tween1 = get_tree().create_tween()
 		var bounce_point = global_position -(pickup_object.global_position - self.global_position).normalized()*bounce_distance
 		movement_tween1.tween_property(self, "global_position", bounce_point, 0.15).set_ease(Tween.EASE_OUT)

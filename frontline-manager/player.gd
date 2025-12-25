@@ -14,6 +14,11 @@ extends CharacterBody2D
 var input_dir: Vector2 = Vector2.ZERO
 var squashing: bool = false
 
+# ==========================
+# PICKUP VARIABLES
+#===========================
+var pickup_queue: Array = []
+var best_pickup_distance = 1000
 # =========================
 # NODE REFERENCES
 # =========================
@@ -26,8 +31,11 @@ var squashing: bool = false
 func _ready() -> void:
 	set_collision_layer_value(1, true)
 func _process(delta: float) -> void:
+	# ========================Inputs==============================
 	input_dir = get_movement_input()
-
+	if Input.is_action_just_pressed("pick_up"):
+		pick_up()			
+	
 	# Flip sprite based on horizontal movement
 	if input_dir.x > 0:
 		sprite.flip_h = true
@@ -85,3 +93,33 @@ func reset_squash() -> void:
 	squash_tween.tween_property(sprite, "scale", Vector2.ONE, squash_frequency / 4)
 	await get_tree().create_timer(squash_frequency/4).timeout
 	squash_tween.kill()
+
+# =================================
+# PICKUP
+# ================================
+
+func pick_up():
+	if pickup_queue.size() > 0:
+		#Assume closest item is first in queue, then check with brute force iteration
+		var best_item = pickup_queue[0]
+		best_pickup_distance = (pickup_queue[0].global_position - self.global_position).length_squared()
+		for item in pickup_queue:
+			if abs(item.global_position - self.global_position).length_squared() < best_pickup_distance:
+				best_item = item
+				best_pickup_distance = abs(item.global_position - self.global_position)
+		#Pickup best item, sending self on method cus it needs it
+		best_item.pick_up(self)
+		pickup_queue.erase(best_item)
+func _on_pickup_area_entered(area: Area2D) -> void: #I should really put this on a different collision layer for optimization
+	#Check if area detected is item
+	if !area.is_in_group("pickup"):
+		return
+	#Add to queue
+	pickup_queue.append(area.object_root)
+	pass # Replace with function body.
+func _on_pickup_area_exited(area: Area2D) -> void:
+	pass # Replace with function body.
+	if !area.is_in_group("pickup"):
+		return
+	#Add to queue
+	pickup_queue.erase(area.object_root)
