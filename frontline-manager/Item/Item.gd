@@ -9,11 +9,12 @@ var pickup_object
 @export var bounce_distance: float = 1
 @export var sprite:Sprite2D
 @export var inventory_manager: InventoryManager
+@export var collision: CollisionShape2D
 var picked_up: bool = false
 var follow_rate: float = 0
-var max_speed: float = 200
+@export var max_speed: float = 200
 var rng = RandomNumberGenerator.new()
-var item_info: item_resource
+@export var item_info: item_resource
 var taken := false
 var swung_out:= false
 # Called when the node enters the scene tree for the first time.
@@ -32,12 +33,14 @@ func _process(delta):
 
 func pick_up(object):
 		picked_up = true
+		collision.disabled = true
 		pickup_object=object
 		var movement_tween1 = get_tree().create_tween()
 		var bounce_point = global_position -(pickup_object.global_position - self.global_position).normalized()*bounce_distance
 		movement_tween1.tween_property(self, "global_position", bounce_point, 0.15).set_ease(Tween.EASE_OUT)
 		movement_tween1.tween_property(self, "follow_rate", max_speed, 0.3*rng.randf_range(0.8,1.2)).set_trans(Tween.TRANS_QUART)#.set_ease(Tween.EASE_IN_OUT)
 		await get_tree().create_timer(0.2).timeout
+		collision.disabled = false
 		swung_out = true
 		
 		

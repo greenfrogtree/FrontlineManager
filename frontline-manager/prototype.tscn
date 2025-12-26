@@ -1,8 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://de8v544acreyf"]
+[gd_scene load_steps=3 format=3 uid="uid://de8v544acreyf"]
 
 [ext_resource type="PackedScene" uid="uid://b3ufs2njognn" path="res://player.tscn" id="1_gxbh7"]
+[ext_resource type="PackedScene" uid="uid://by5cr47y56030" path="res://Item/Item.tscn" id="2_883nb"]
 
 [node name="Node2D" type="Node2D"]
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("1_gxbh7")]
-position = Vector2(1, 0)
+position = Vector2(443, 245)
+
+[node name="Node2D" parent="." instance=ExtResource("2_883nb")]
+position = Vector2(244, 133)

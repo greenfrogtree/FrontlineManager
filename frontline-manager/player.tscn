@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://b3ufs2njognn"]
+[gd_scene load_steps=6 format=3 uid="uid://b3ufs2njognn"]
 
 [ext_resource type="Texture2D" uid="uid://hmg8akffkiqo" path="res://icon.svg" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://dx688annnmucy" path="res://player.gd" id="1_onrkg"]
@@ -9,6 +9,9 @@ height = 62.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
 radius = 142.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i3pqv"]
+radius = 19.026299
 
 [node name="CharacterBody2D" type="CharacterBody2D" node_paths=PackedStringArray("sprite", "hitbox")]
 script = ExtResource("1_onrkg")
@@ -32,5 +35,11 @@ texture = ExtResource("1_4flbx")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pickup"]
 shape = SubResource("CircleShape2D_onrkg")
 
+[node name="InnerPickup" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InnerPickup"]
+shape = SubResource("CircleShape2D_i3pqv")
+
 [connection signal="area_entered" from="Pickup" to="." method="_on_pickup_area_entered"]
 [connection signal="area_exited" from="Pickup" to="." method="_on_pickup_area_exited"]
+[connection signal="area_entered" from="InnerPickup" to="." method="_on_inner_pickup_area_entered"]

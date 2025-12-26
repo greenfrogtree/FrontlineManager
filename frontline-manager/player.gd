@@ -121,5 +121,9 @@ func _on_pickup_area_exited(area: Area2D) -> void:
 	pass # Replace with function body.
 	if !area.is_in_group("pickup"):
 		return
-	#Add to queue
 	pickup_queue.erase(area.object_root)
+func _on_inner_pickup_area_entered(area: Area2D) -> void:
+	if area.is_in_group("pickup"):
+		if area.object_root.picked_up:
+			area.object_root.taken = true
+	pass # Replace with function body.

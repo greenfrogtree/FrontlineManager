@@ -1,17 +1,22 @@
-[gd_scene load_steps=5 format=3 uid="uid://by5cr47y56030"]
+[gd_scene load_steps=6 format=3 uid="uid://by5cr47y56030"]
 
 [ext_resource type="Script" uid="uid://ws1e0cay1x2t" path="res://Item/Item.gd" id="1_aao82"]
+[ext_resource type="Resource" uid="uid://bhmh83s1hjx81" path="res://Item/water.tres" id="2_bya13"]
 [ext_resource type="Script" uid="uid://d2ua7ihhjll3u" path="res://Item/Container.gd" id="2_ntp3k"]
 [ext_resource type="Script" uid="uid://be3kkdj0rcdl3" path="res://Item/inventory_manager.gd" id="3_tki7x"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ip83l"]
-radius = 5.52268
+radius = 16.507574
 
-[node name="Node2D" type="Node2D" node_paths=PackedStringArray("sprite", "inventory_manager") groups=["pickup"]]
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("sprite", "inventory_manager", "collision") groups=["pickup"]]
+skew = 0.6195919
 script = ExtResource("1_aao82")
 bounce_distance = 10.0
 sprite = NodePath("Sprite2D")
 inventory_manager = NodePath("InventoryManager")
+collision = NodePath("Area2D/CollisionShape2D")
+max_speed = 1000.0
+item_info = ExtResource("2_bya13")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 

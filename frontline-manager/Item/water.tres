@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="item_resource" load_steps=3 format=3 uid="uid://bhmh83s1hjx81"]
+
+[ext_resource type="Script" uid="uid://c7a2h6ywodkid" path="res://Item/item_resource.gd" id="1_yia2t"]
+[ext_resource type="Texture2D" uid="uid://hmg8akffkiqo" path="res://icon.svg" id="2_ymg4t"]
+
+[resource]
+script = ExtResource("1_yia2t")
+name = "Water"
+id = "0"
+sprite = ExtResource("2_ymg4t")
+description = "Water, it's important for the athletes to stay hydrated"
+metadata/_custom_type_script = "uid://c7a2h6ywodkid"
