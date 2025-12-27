@@ -24,7 +24,7 @@ var best_pickup_distance = 1000
 # =========================
 @export var sprite: Sprite2D
 @export var hitbox: CollisionShape2D
-
+@export var inner_pickup: Area2D
 # =========================
 # GODOT CALLBACKS
 # =========================
@@ -38,9 +38,9 @@ func _process(delta: float) -> void:
 	
 	# Flip sprite based on horizontal movement
 	if input_dir.x > 0:
-		sprite.flip_h = true
-	elif input_dir.x < 0:
 		sprite.flip_h = false
+	elif input_dir.x < 0:
+		sprite.flip_h = true
 
 	# Apply friction when no input
 	if input_dir == Vector2.ZERO:

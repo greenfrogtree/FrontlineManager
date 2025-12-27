@@ -27,7 +27,7 @@ func _ready():
 func _process(delta):
 	pass
 	if picked_up:
-		global_position += (pickup_object.global_position-global_position).normalized()*follow_rate*delta
+		global_position += (pickup_object.inner_pickup.global_position-global_position).normalized()*follow_rate*delta
 		if taken and swung_out:
 			die()
 
@@ -48,6 +48,7 @@ func pick_up(object):
 func die():
 	#pipe info back to main
 	inventory_manager.item_gained(item_info, value)
+	SignalBus.inventory_changed.emit()
 	print("died" + str(swung_out))
 	#cool stuff
 	queue_free()

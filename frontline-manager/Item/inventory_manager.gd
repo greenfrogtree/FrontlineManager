@@ -12,17 +12,25 @@ func _ready():
 func _process(delta):
 	pass
 func item_gained(item: item_resource, amount: int):
-	#region Quantity based inventory systenm
-	#if Global.temp_inventory.get(item.id):
-		#Global.temp_inventory[item.id].value += amount
-	#else:
-		##New Item (Popup here?)
-		#var new_item_slot: Dictionary = {"value": amount, "item": item}
-		#Global.temp_inventory[item.id] = new_item_slot
+	if Global.slot_based:
+		#region Slot based inventory system
+		if Global.slot_inventory.size() < Global.max_slots:
+			Global.slot_inventory.append(item)
+		#endregion
+	
+	else:
+		#region Quantity based inventory systenm
+		if Global.temp_inventory.get(item.id):
+			pass
+			Global.temp_inventory[item.id].value += amount
+		else:
+			#New Item (Popup here?)
+			var new_item_slot: Dictionary = {"value": amount, "item": item}
+			Global.temp_inventory[item.id] = new_item_slot
+	print(Global.temp_inventory)
+	print(Global.slot_inventory)
 #endregion
-	#region Slot based inventory system
-	Global.slot_inventory.append(item)
-	#endregion
+	
 func item_lost(item: item_resource, amount: int) -> int: #Returns number of items lost, or -1 if there were none left
 	#region Quantity based inventory systenm
 	if Global.temp_inventory[item.id]:

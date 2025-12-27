@@ -1,0 +1,76 @@
+[gd_scene load_steps=4 format=3 uid="uid://6sxqfd0xbykn"]
+
+[ext_resource type="Texture2D" uid="uid://bal4ropfmn36o" path="res://Assets/Placeholders/Placeholder1616.png" id="1_4r0iv"]
+[ext_resource type="Script" uid="uid://k2sywlfss3bs" path="res://inventory_slot.gd" id="1_g7v3p"]
+[ext_resource type="Texture2D" uid="uid://dg1li71ffqihp" path="res://Assets/Placeholders/Graybox1632.png" id="2_e07lh"]
+
+[node name="Control" type="Control" node_paths=PackedStringArray("sprite", "quantity_label", "description_box", "item_name_label", "item_description_label")]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 16.0
+offset_bottom = 16.0
+script = ExtResource("1_g7v3p")
+sprite = NodePath("Sprite")
+quantity_label = NodePath("Quantity")
+description_box = NodePath("Description Box")
+item_name_label = NodePath("Description Box/Item Name")
+item_description_label = NodePath("Description Box/Item Description")
+
+[node name="Sprite" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("1_4r0iv")
+
+[node name="Quantity" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 6
+bbcode_enabled = true
+text = "x2"
+scroll_active = false
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Description Box" type="TextureRect" parent="."]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -76.0
+offset_right = 72.0
+offset_bottom = 1.0
+grow_vertical = 2
+texture = ExtResource("2_e07lh")
+
+[node name="Item Name" type="RichTextLabel" parent="Description Box"]
+layout_mode = 0
+offset_top = 3.0
+offset_right = 64.0
+offset_bottom = 12.0
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+text = "  Title"
+scroll_active = false
+
+[node name="Item Description" type="RichTextLabel" parent="Description Box"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 14.0
+offset_right = 61.0
+offset_bottom = 75.0
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 6
+bbcode_enabled = true
+text = "fdgnldnkldnflkdenfeolnfoienfoinefioenfoienoifneiofneoinfeoifno"
+scroll_active = false
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

@@ -9,7 +9,6 @@
 radius = 16.507574
 
 [node name="Node2D" type="Node2D" node_paths=PackedStringArray("sprite", "inventory_manager", "collision") groups=["pickup"]]
-skew = 0.6195919
 script = ExtResource("1_aao82")
 bounce_distance = 10.0
 sprite = NodePath("Sprite2D")
