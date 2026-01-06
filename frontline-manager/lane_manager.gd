@@ -5,18 +5,18 @@ extends Node2D
 @export var lane_start_y := 200
 @export var lane_seperation := 80
 
-var lane_positions: Array[Marker2D]
+var lanes: Array[Node2D]
 
 func _ready() -> void:
 	spawn_lanes()
 
 
-func get_all_lanes(): return lane_positions
+func get_all_lanes(): return lanes
 
-func get_lane(idx: int): 
-	if idx > lane_positions.size():
-		return 0
-	return lane_positions[idx] 
+func get_lane_pos(idx: int) -> Vector2: 
+	if idx > lanes.size():
+		assert("NOT A VALID LANE STUPID")
+	return lanes[idx].position
 
 func spawn_lanes():
 	for lane_count in number_of_lanes:
@@ -24,3 +24,4 @@ func spawn_lanes():
 		lane.position.y = lane_start_y + lane_count * lane_seperation
 		lane.name = "Lane " + str(lane_count)
 		add_child(lane)
+		lanes.append(lane)

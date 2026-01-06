@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://dx3kvj2f6pdfm" path="res://lane_manager.gd" id="1_bssva"]
 
-[node name="LaneManager" type="Node2D"]
+[node name="LaneManager" type="Node2D" groups=["lanemanager"]]
 script = ExtResource("1_bssva")
