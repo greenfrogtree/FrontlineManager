@@ -22,6 +22,7 @@ func spawn_lanes():
 	for lane_count in number_of_lanes:
 		var lane = Node2D.new()
 		lane.position.y = lane_start_y + lane_count * lane_seperation
+		lane.position.x = self.global_position.x
 		lane.name = "Lane " + str(lane_count)
 		add_child(lane)
 		lanes.append(lane)
