@@ -4,8 +4,7 @@ extends Node2D
 
 func _on_timer_timeout() -> void:
 	print("diddy")
-	
-	if lanemang.lane_positions.size() == 0:
+	if lanemang.lanes.size() == 0:
 		print("NO")
 		return
 	var enemyscene = preload("res://enemySample.tscn")

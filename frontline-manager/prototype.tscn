@@ -57,9 +57,10 @@ position = Vector2(298, 160)
 item_info = ExtResource("4_7fmhn")
 
 [node name="LaneManager" parent="." instance=ExtResource("5_mbk3n")]
-rotation = 0.38507617
+position = Vector2(524, -1)
 number_of_lanes = 5
-lane_seperation = 150
+lane_start_y = 0
+lane_seperation = 30
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 3.0

@@ -7,4 +7,5 @@
 script = ExtResource("1_pxc8g")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.296875, 0.296875)
 texture = ExtResource("1_ai21a")
