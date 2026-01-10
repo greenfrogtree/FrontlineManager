@@ -44,9 +44,15 @@ func pick_up(object):
 		await get_tree().create_timer(0.2).timeout
 		collision.disabled = false
 		swung_out = true
-		
-		
-		pass # Replace with    function body.
+func mouse_focus_gained(object):
+	pass
+	#Higlihgt or something
+func mouse_focus_lost():
+	pass
+	#unhighlihgt or something		
+func click(player):
+	if in_pickup_range:
+		pick_up(player)
 func die():
 	#pipe info back to main
 	inventory_manager.item_gained(item_info, value)
@@ -56,9 +62,19 @@ func die():
 	queue_free()
 
 
-func _on_area_2d_input_event(viewport, event, shape_idx):
-	print("clicked")
-	if event.is_action_just_pressed("select") and in_pickup_range:
-		pick_up(Global.player)
 		
+	pass # Replace with function body.
+
+
+
+
+func _on_area_2d_mouse_entered() -> void:
+	Global.player.switch_mouse_focus(self)
+	pass # Replace with function body.
+
+
+func _on_area_2d_mouse_exited() -> void:
+	if Global.player.cur_focus_object == self:
+		Global.player.cur_focus_object = null
+		mouse_focus_lost()
 	pass # Replace with function body.

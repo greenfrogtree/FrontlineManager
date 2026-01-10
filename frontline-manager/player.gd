@@ -19,6 +19,7 @@ var squashing: bool = false
 #===========================
 var pickup_queue: Array = []
 var best_pickup_distance = 1000
+var cur_focus_object = null
 # =========================
 # NODE REFERENCES
 # =========================
@@ -36,7 +37,8 @@ func _process(delta: float) -> void:
 	input_dir = get_movement_input()
 	if Input.is_action_just_pressed("pick_up"):
 		pick_up()			
-	
+	if Input.is_action_just_pressed("Select"):
+		if cur_focus_object!= null: cur_focus_object.click(self)
 	# Flip sprite based on horizontal movement
 	if input_dir.x > 0:
 		sprite.flip_h = false
@@ -111,6 +113,11 @@ func pick_up():
 		#Pickup best item, sending self on method cus it needs it
 		best_item.pick_up(self)
 		pickup_queue.erase(best_item)
+		
+func switch_mouse_focus(new_object):
+	if cur_focus_object!= null: cur_focus_object.mouse_focus_lost()
+	new_object.mouse_focus_gained(self)
+	cur_focus_object = new_object
 func _on_pickup_area_entered(area: Area2D) -> void: #I should really put this on a different collision layer for optimization
 	#Check if area detected is item
 	if !area.is_in_group("pickup"):
