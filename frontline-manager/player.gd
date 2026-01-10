@@ -30,6 +30,7 @@ var best_pickup_distance = 1000
 # =========================
 func _ready() -> void:
 	set_collision_layer_value(1, true)
+	Global.player = self
 func _process(delta: float) -> void:
 	# ========================Inputs==============================
 	input_dir = get_movement_input()
@@ -116,12 +117,14 @@ func _on_pickup_area_entered(area: Area2D) -> void: #I should really put this on
 		return
 	#Add to queue
 	pickup_queue.append(area.object_root)
+	area.object_root.in_pickup_range = true
 	pass # Replace with function body.
 func _on_pickup_area_exited(area: Area2D) -> void:
 	pass # Replace with function body.
 	if !area.is_in_group("pickup"):
 		return
 	pickup_queue.erase(area.object_root)
+	area.object_root.in_pickup_range = false
 func _on_inner_pickup_area_entered(area: Area2D) -> void:
 	if area.is_in_group("pickup"):
 		if area.object_root.picked_up:

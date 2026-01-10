@@ -15,6 +15,8 @@ var follow_rate: float = 0
 @export var max_speed: float = 200
 var rng = RandomNumberGenerator.new()
 @export var item_info: item_resource
+var in_pickup_range:= false
+
 var taken := false
 var swung_out:= false
 # Called when the node enters the scene tree for the first time.
@@ -44,7 +46,7 @@ func pick_up(object):
 		swung_out = true
 		
 		
-		pass # Replace with function body.
+		pass # Replace with    function body.
 func die():
 	#pipe info back to main
 	inventory_manager.item_gained(item_info, value)
@@ -52,3 +54,11 @@ func die():
 	print("died" + str(swung_out))
 	#cool stuff
 	queue_free()
+
+
+func _on_area_2d_input_event(viewport, event, shape_idx):
+	print("clicked")
+	if event.is_action_just_pressed("select") and in_pickup_range:
+		pick_up(Global.player)
+		
+	pass # Replace with function body.
