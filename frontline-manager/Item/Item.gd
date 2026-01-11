@@ -15,6 +15,8 @@ var follow_rate: float = 0
 @export var max_speed: float = 200
 var rng = RandomNumberGenerator.new()
 @export var item_info: item_resource
+var in_pickup_range:= false
+
 var taken := false
 var swung_out:= false
 # Called when the node enters the scene tree for the first time.
@@ -42,9 +44,15 @@ func pick_up(object):
 		await get_tree().create_timer(0.2).timeout
 		collision.disabled = false
 		swung_out = true
-		
-		
-		pass # Replace with function body.
+func mouse_focus_gained(object):
+	pass
+	#Higlihgt or something
+func mouse_focus_lost():
+	pass
+	#unhighlihgt or something		
+func click(player):
+	if in_pickup_range:
+		pick_up(player)
 func die():
 	#pipe info back to main
 	inventory_manager.item_gained(item_info, value)
@@ -52,3 +60,21 @@ func die():
 	print("died" + str(swung_out))
 	#cool stuff
 	queue_free()
+
+
+		
+	pass # Replace with function body.
+
+
+
+
+func _on_area_2d_mouse_entered() -> void:
+	Global.player.switch_mouse_focus(self)
+	pass # Replace with function body.
+
+
+func _on_area_2d_mouse_exited() -> void:
+	if Global.player.cur_focus_object == self:
+		Global.player.cur_focus_object = null
+		mouse_focus_lost()
+	pass # Replace with function body.

@@ -28,6 +28,7 @@ offset_right = 1.0
 offset_bottom = 0.29595947
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 1
 
 [node name="InventoryDisplay" type="HBoxContainer" parent="CanvasLayer/UI"]
 layout_direction = 2
