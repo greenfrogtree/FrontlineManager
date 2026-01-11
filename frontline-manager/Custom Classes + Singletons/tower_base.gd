@@ -4,6 +4,9 @@ class_name TowerBase
 @export var max_health: int
 @export var max_stamina: int
 @export var cooldown_length: int
+@export var stamina_per_attack: int
+@export var damage_dropoff: Curve
+@export var cooldown_dropoff: Curve
 @export var tower_type: Constants.Towers
 
 #Node references
@@ -12,9 +15,13 @@ class_name TowerBase
 @export var cooldown_timer: Timer
 @export var enemy_detection: Node2D
 @export var attack_component: Node2D
+
 #@export var hurt_box: Area2D Currently unecessary? Not sure, we'll see if we need separate hurtbox besides base StaticBody
 #Add something here for animations
-var health: int
+var health: int:
+	set(new_value):
+		health = max(0, new_value)
+		
 var stamina: int
 var cooldown_done := false
 func _ready():
@@ -36,9 +43,14 @@ func enemy_detected():
 
 func attack():
 	cooldown_done = false
-	#attack_component.attack()
+	var attack_info = TowerAttackInfo.new()
+	attack_info.damage_multiplier = damage_dropoff.sample(min(float(stamina)/float(max_stamina),1.0))
+	attack_info.stamina_percent = min(float(stamina)/float(max_stamina),1.0)
+	attack_component.attack(attack_info)
 	sprite.play("attack")
+	cooldown_timer.wait_time = cooldown_dropoff.sample(min(float(stamina)/float(max_stamina),1))
 	cooldown_timer.start()
+	stamina -= stamina_per_attack
 
 
 func _on_cooldown_timeout() -> void:
