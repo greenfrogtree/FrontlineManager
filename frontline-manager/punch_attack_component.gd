@@ -1,4 +1,5 @@
 extends ShapeCast2D
+signal attack_complete
 @export var attack_length: float
 @export var base_damage: int
 @export var base_knockback: int
@@ -14,3 +15,4 @@ func attack(info: TowerAttackInfo):
 	damage_argument.knockback = base_knockback * knockback_falloff.sample(info.stamina_percent)
 	if get_collider(0).has_method("damage"): get_collider(0).damage(damage_argument)
 	enabled = false
+	attack_complete.emit()
