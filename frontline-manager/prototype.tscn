@@ -1,5 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://de8v544acreyf"]
 
+[ext_resource type="Script" uid="uid://bcepmufigdyhg" path="res://prototype.gd" id="1_1ixuk"]
 [ext_resource type="PackedScene" uid="uid://b3ufs2njognn" path="res://player.tscn" id="1_gxbh7"]
 [ext_resource type="PackedScene" uid="uid://by5cr47y56030" path="res://Item/Item.tscn" id="2_883nb"]
 [ext_resource type="Script" uid="uid://sl8yj78oul4" path="res://inventory_display.gd" id="3_7fmhn"]
@@ -9,6 +10,11 @@
 
 [node name="Node2D" type="Node2D"]
 y_sort_enabled = true
+[ext_resource type="PackedScene" uid="uid://dvke0w6itktja" path="res://lane_manager.tscn" id="5_mbk3n"]
+
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("lanemang")]
+script = ExtResource("1_1ixuk")
+lanemang = NodePath("LaneManager")
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("1_gxbh7")]
 
@@ -27,6 +33,7 @@ offset_right = 1.0
 offset_bottom = 0.29595947
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 1
 
 [node name="InventoryDisplay" type="HBoxContainer" parent="CanvasLayer/UI"]
 layout_direction = 2
@@ -60,3 +67,15 @@ position = Vector2(81, 13)
 
 [node name="Test Dummy" parent="." instance=ExtResource("4_1ixuk")]
 position = Vector2(117, 5)
+[node name="LaneManager" parent="." instance=ExtResource("5_mbk3n")]
+position = Vector2(524, -1)
+number_of_lanes = 5
+lane_start_y = 0
+lane_seperation = 30
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
