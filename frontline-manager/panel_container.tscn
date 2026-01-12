@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://hn4rwg8t48wh"]
+
+[ext_resource type="Script" uid="uid://1l0vulrc43qc" path="res://panel_container.gd" id="1_srtw7"]
+
+[node name="PanelContainer" type="PanelContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_srtw7")
