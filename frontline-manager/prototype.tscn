@@ -4,7 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://b3ufs2njognn" path="res://player.tscn" id="1_gxbh7"]
 [ext_resource type="PackedScene" uid="uid://by5cr47y56030" path="res://Item/Item.tscn" id="2_883nb"]
 [ext_resource type="Script" uid="uid://sl8yj78oul4" path="res://inventory_display.gd" id="3_7fmhn"]
+[ext_resource type="PackedScene" uid="uid://c6rtxq4bexxxu" path="res://test_dummy.tscn" id="4_1ixuk"]
 [ext_resource type="Resource" uid="uid://beokrfg2oka00" path="res://Item/energydrink.tres" id="4_7fmhn"]
+[ext_resource type="PackedScene" uid="uid://d010xgexs212m" path="res://boxer.tscn" id="5_mbk3n"]
+
+[node name="Node2D" type="Node2D"]
+y_sort_enabled = true
 [ext_resource type="PackedScene" uid="uid://dvke0w6itktja" path="res://lane_manager.tscn" id="5_mbk3n"]
 
 [node name="Node2D" type="Node2D" node_paths=PackedStringArray("lanemang")]
@@ -57,6 +62,11 @@ position = Vector2(264, 198)
 position = Vector2(298, 160)
 item_info = ExtResource("4_7fmhn")
 
+[node name="Boxer" parent="." instance=ExtResource("5_mbk3n")]
+position = Vector2(81, 13)
+
+[node name="Test Dummy" parent="." instance=ExtResource("4_1ixuk")]
+position = Vector2(117, 5)
 [node name="LaneManager" parent="." instance=ExtResource("5_mbk3n")]
 position = Vector2(524, -1)
 number_of_lanes = 5
@@ -68,3 +78,4 @@ wait_time = 3.0
 autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
