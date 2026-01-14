@@ -67,7 +67,7 @@ position = Vector2(81, 13)
 position = Vector2(117, 5)
 
 [node name="LaneManager" parent="." instance=ExtResource("7_8y2k3")]
-position = Vector2(432, -99)
+position = Vector2(451, -1)
 number_of_lanes = 5
 lane_start_y = 0
 lane_seperation = 30
