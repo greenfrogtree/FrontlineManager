@@ -15,11 +15,14 @@ var input_dir: Vector2 = Vector2.ZERO
 var squashing: bool = false
 
 # ==========================
-# PICKUP VARIABLES
+# PICKUP/GiVE VARIABLES
 #===========================
+@export var give_range: int
 var pickup_queue: Array = []
 var best_pickup_distance = 1000
 var cur_focus_object = null
+var cur_slot: int = 0
+
 # =========================
 # NODE REFERENCES
 # =========================
@@ -116,7 +119,7 @@ func pick_up():
 		
 func switch_mouse_focus(new_object):
 	if cur_focus_object!= null: cur_focus_object.mouse_focus_lost()
-	new_object.mouse_focus_gained(self)
+	new_object.mouse_focus_gained()
 	cur_focus_object = new_object
 func _on_pickup_area_entered(area: Area2D) -> void: #I should really put this on a different collision layer for optimization
 	#Check if area detected is item

@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_45kwj")
 name = "Energy Drink"
-id = "1"
+id = 1
 sprite = ExtResource("2_45kwj")
 description = "Energy drinks keep players amped up."
 metadata/_custom_type_script = "uid://c7a2h6ywodkid"

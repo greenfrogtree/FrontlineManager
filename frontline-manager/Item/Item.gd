@@ -44,7 +44,7 @@ func pick_up(object):
 		await get_tree().create_timer(0.2).timeout
 		collision.disabled = false
 		swung_out = true
-func mouse_focus_gained(object):
+func mouse_focus_gained():
 	pass
 	#Higlihgt or something
 func mouse_focus_lost():
