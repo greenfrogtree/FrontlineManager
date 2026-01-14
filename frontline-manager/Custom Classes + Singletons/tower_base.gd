@@ -95,7 +95,6 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 
 
 func _mouse_entered() -> void:
-	print("mouse")
 	Global.player.switch_mouse_focus(self)
 	pass # Replace with function body.
 
@@ -106,7 +105,6 @@ func _mouse_exited() -> void:
 		
 func mouse_focus_gained():
 	pass
-	print("focuse_gained")
 	#Higlihgt or something
 func mouse_focus_lost():
 	pass
