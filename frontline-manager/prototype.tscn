@@ -1,15 +1,18 @@
-[gd_scene load_steps=8 format=3 uid="uid://de8v544acreyf"]
+[gd_scene load_steps=9 format=3 uid="uid://de8v544acreyf"]
 
-[ext_resource type="Script" uid="uid://bcepmufigdyhg" path="res://prototype.gd" id="1_1ixuk"]
+[ext_resource type="Script" uid="uid://bcepmufigdyhg" path="res://prototype.gd" id="1_1hs15"]
 [ext_resource type="PackedScene" uid="uid://b3ufs2njognn" path="res://player.tscn" id="1_gxbh7"]
 [ext_resource type="PackedScene" uid="uid://by5cr47y56030" path="res://Item/Item.tscn" id="2_883nb"]
 [ext_resource type="Script" uid="uid://sl8yj78oul4" path="res://inventory_display.gd" id="3_7fmhn"]
+[ext_resource type="PackedScene" uid="uid://c6rtxq4bexxxu" path="res://test_dummy.tscn" id="4_1ixuk"]
 [ext_resource type="Resource" uid="uid://beokrfg2oka00" path="res://Item/energydrink.tres" id="4_7fmhn"]
 [ext_resource type="PackedScene" uid="uid://dvke0w6itktja" path="res://lane_manager.tscn" id="5_mbk3n"]
 [ext_resource type="PackedScene" uid="uid://0v0b6g434rns" path="res://grid.tscn" id="7_8y2k3"]
+[ext_resource type="PackedScene" uid="uid://d010xgexs212m" path="res://boxer.tscn" id="5_mbk3n"]
 
 [node name="Node2D" type="Node2D" node_paths=PackedStringArray("lanemang")]
-script = ExtResource("1_1ixuk")
+y_sort_enabled = true
+script = ExtResource("1_1hs15")
 lanemang = NodePath("LaneManager")
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("1_gxbh7")]
@@ -29,6 +32,7 @@ offset_right = 1.0
 offset_bottom = 0.29595947
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 1
 
 [node name="InventoryDisplay" type="HBoxContainer" parent="CanvasLayer/UI"]
 layout_direction = 2
@@ -57,8 +61,14 @@ position = Vector2(264, 198)
 position = Vector2(298, 160)
 item_info = ExtResource("4_7fmhn")
 
-[node name="LaneManager" parent="." instance=ExtResource("5_mbk3n")]
-position = Vector2(524, -1)
+[node name="Boxer" parent="." instance=ExtResource("5_mbk3n")]
+position = Vector2(81, 13)
+
+[node name="Test Dummy" parent="." instance=ExtResource("4_1ixuk")]
+position = Vector2(117, 5)
+
+[node name="LaneManager" parent="." instance=ExtResource("7_8y2k3")]
+position = Vector2(451, -1)
 number_of_lanes = 5
 lane_start_y = 0
 lane_seperation = 30

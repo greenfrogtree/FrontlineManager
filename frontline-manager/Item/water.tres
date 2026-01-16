@@ -5,8 +5,7 @@
 
 [resource]
 script = ExtResource("1_yia2t")
-name = "Water"
-id = "0"
+name = "Health Boost"
 sprite = ExtResource("2_ymg4t")
-description = "Water, it's important for the athletes to stay hydrated"
+description = "Ups tower's health"
 metadata/_custom_type_script = "uid://c7a2h6ywodkid"

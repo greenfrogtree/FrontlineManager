@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://be3kkdj0rcdl3" path="res://Item/inventory_manager.gd" id="3_tki7x"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ip83l"]
-radius = 16.507574
+radius = 8.514693
 
 [node name="Node2D" type="Node2D" node_paths=PackedStringArray("sprite", "inventory_manager", "collision") groups=["pickup"]]
 script = ExtResource("1_aao82")
@@ -32,3 +32,5 @@ shape = SubResource("CircleShape2D_ip83l")
 script = ExtResource("3_tki7x")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

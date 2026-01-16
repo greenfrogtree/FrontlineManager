@@ -17,8 +17,10 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Global="*res://global.gd"
-SignalBus="*res://signal_bus.gd"
+Global="*res://Custom Classes + Singletons/global.gd"
+SignalBus="*res://Custom Classes + Singletons/signal_bus.gd"
+Loader="*res://Custom Classes + Singletons/loader.gd"
+Constants="*res://Custom Classes + Singletons/constants.gd"
 
 [display]
 

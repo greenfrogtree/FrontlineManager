@@ -15,10 +15,14 @@ var input_dir: Vector2 = Vector2.ZERO
 var squashing: bool = false
 
 # ==========================
-# PICKUP VARIABLES
+# PICKUP/GiVE VARIABLES
 #===========================
+@export var give_range: int
 var pickup_queue: Array = []
 var best_pickup_distance = 1000
+var cur_focus_object = null
+var cur_slot: int = 0
+
 # =========================
 # NODE REFERENCES
 # =========================
@@ -30,12 +34,14 @@ var best_pickup_distance = 1000
 # =========================
 func _ready() -> void:
 	set_collision_layer_value(1, true)
+	Global.player = self
 func _process(delta: float) -> void:
 	# ========================Inputs==============================
 	input_dir = get_movement_input()
 	if Input.is_action_just_pressed("pick_up"):
 		pick_up()			
-	
+	if Input.is_action_just_pressed("Select"):
+		if cur_focus_object!= null: cur_focus_object.click(self)
 	# Flip sprite based on horizontal movement
 	if input_dir.x > 0:
 		sprite.flip_h = false
@@ -110,18 +116,25 @@ func pick_up():
 		#Pickup best item, sending self on method cus it needs it
 		best_item.pick_up(self)
 		pickup_queue.erase(best_item)
+		
+func switch_mouse_focus(new_object):
+	if cur_focus_object!= null: cur_focus_object.mouse_focus_lost()
+	new_object.mouse_focus_gained()
+	cur_focus_object = new_object
 func _on_pickup_area_entered(area: Area2D) -> void: #I should really put this on a different collision layer for optimization
 	#Check if area detected is item
 	if !area.is_in_group("pickup"):
 		return
 	#Add to queue
 	pickup_queue.append(area.object_root)
+	area.object_root.in_pickup_range = true
 	pass # Replace with function body.
 func _on_pickup_area_exited(area: Area2D) -> void:
 	pass # Replace with function body.
 	if !area.is_in_group("pickup"):
 		return
 	pickup_queue.erase(area.object_root)
+	area.object_root.in_pickup_range = false
 func _on_inner_pickup_area_entered(area: Area2D) -> void:
 	if area.is_in_group("pickup"):
 		if area.object_root.picked_up:

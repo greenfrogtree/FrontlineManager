@@ -1,5 +1,5 @@
 extends HBoxContainer
-var inventory_slot = preload("uid://6sxqfd0xbykn")
+var inventory_slot = preload(Loader.PRELOAD_DICT.inventory_slot)
 func _ready() -> void:
 	SignalBus.inventory_changed.connect(_reload_inventory)
 
