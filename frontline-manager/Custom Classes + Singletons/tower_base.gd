@@ -13,10 +13,10 @@ class_name TowerBase
 @export var health_bar: ProgressBar
 @export var stamina_bar: ProgressBar
 @export var sprite: AnimatedSprite2D
+@export var collision: CollisionShape2D
 @export var cooldown_timer: Timer
 @export var enemy_detection: Node2D
 @export var attack_component: Node2D
-
 #@export var hurt_box: Area2D Currently unecessary? Not sure, we'll see if we need separate hurtbox besides base StaticBody
 #Add something here for animations
 var health: int:
@@ -27,7 +27,12 @@ var stamina: int:
 	set(new_value):
 		stamina = max(0, new_value)
 		stamina_bar.value = stamina
-
+var status_effects : Array = []
+enum StatusEffects {
+	REGEN
+}
+@export var regen_timer: Timer
+@export var regen_tick_timer: Timer
 var cooldown_done := false
 func _ready():
 	health = max_health
@@ -39,7 +44,10 @@ func _ready():
 	enemy_detection.enemy_detected.connect(enemy_detected)
 	sprite.animation_finished.connect(_on_animated_sprite_2d_animation_finished)
 	cooldown_timer.timeout.connect(_on_cooldown_timeout)
-	
+	regen_timer.timeout.connect(_on_regen_timeout)
+	regen_tick_timer.timeout.connect(_on_regen_tick_timeout)
+	self.mouse_entered.connect(_mouse_entered)
+	self.mouse_exited.connect(_mouse_exited)
 func damage(damage_info: AttackInfo):
 	health -= damage_info.damage
 	health_bar.value = health
@@ -72,9 +80,50 @@ func _on_cooldown_timeout() -> void:
 	else:
 		cooldown_done = true
 	pass # Replace with function body.
-
+func _on_regen_timeout() ->void:
+	if StatusEffects.REGEN in status_effects:
+		status_effects.erase(StatusEffects.REGEN)
+func _on_regen_tick_timeout() -> void:
+	if StatusEffects.REGEN in status_effects:
+		health += 4
+		regen_tick_timer.start()
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if sprite.animation == "attack":
 		sprite.play("idle")
 	pass # Replace with function body.
+
+
+func _mouse_entered() -> void:
+	Global.player.switch_mouse_focus(self)
+	pass # Replace with function body.
+
+
+func _mouse_exited() -> void:
+	if Global.player.cur_focus_object == self:
+		Global.player.cur_focus_object = null
+		
+func mouse_focus_gained():
+	pass
+	#Higlihgt or something
+func mouse_focus_lost():
+	pass
+	#unhighlihgt or something		
+func click(player):
+	if (player.global_position - self.global_position).length() > player.give_range:
+		return
+	if Global.slot_inventory.size() < 1: return
+	var item_id = Global.slot_inventory[player.cur_slot].id
+	Global.slot_inventory.pop_at(player.cur_slot)
+	SignalBus.inventory_changed.emit()
+	if player.cur_slot > Global.slot_inventory.size():
+		player.cur_slot = Global.slot_inventory.size()-1
+	match item_id:
+		Constants.Items.HEALTH_UP:
+			health += 30
+		Constants.Items.STAMINA_UP:
+			stamina += 30
+		Constants.Items.REGEN:
+			status_effects.append(StatusEffects.REGEN)
+			regen_tick_timer.start()
+			regen_timer.start()

@@ -17,6 +17,7 @@ script = ExtResource("1_onrkg")
 speed = 150.0
 friction = 600.0
 squash_frequency = 0.15
+give_range = 200
 sprite = NodePath("Icon")
 hitbox = NodePath("CollisionShape2D")
 inner_pickup = NodePath("InnerPickup")
