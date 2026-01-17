@@ -1,8 +1,0 @@
-[gd_scene load_steps=3 format=3 uid="uid://buocf7emsptgh"]
-
-[ext_resource type="Texture2D" uid="uid://hmg8akffkiqo" path="res://icon.svg" id="1_yh2w8"]
-[ext_resource type="Script" uid="uid://byalkvjkcqc3a" path="res://testplacementobj.gd" id="2_j6clm"]
-
-[node name="testplacementobj" type="Sprite2D"]
-texture = ExtResource("1_yh2w8")
-script = ExtResource("2_j6clm")

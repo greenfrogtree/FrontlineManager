@@ -15,7 +15,7 @@ func get_all_lanes(): return lanes
 
 func get_lane_pos(idx: int) -> Vector2: 
 	if idx > lanes.size():
-		assert("NOT A VALID LANE STUPID")
+		push_error("NOT A VALID LANE STUPID")
 	return lanes[idx].position
 
 func spawn_lanes():

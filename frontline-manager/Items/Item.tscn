@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=3 uid="uid://by5cr47y56030"]
 
-[ext_resource type="Script" uid="uid://ws1e0cay1x2t" path="res://Item/Item.gd" id="1_aao82"]
-[ext_resource type="Resource" uid="uid://bhmh83s1hjx81" path="res://Item/water.tres" id="2_bya13"]
-[ext_resource type="Script" uid="uid://d2ua7ihhjll3u" path="res://Item/Container.gd" id="2_ntp3k"]
-[ext_resource type="Script" uid="uid://be3kkdj0rcdl3" path="res://Item/inventory_manager.gd" id="3_tki7x"]
+[ext_resource type="Script" uid="uid://ws1e0cay1x2t" path="res://Items/Item.gd" id="1_aao82"]
+[ext_resource type="Resource" uid="uid://bhmh83s1hjx81" path="res://Items/Resources/water.tres" id="2_bya13"]
+[ext_resource type="Script" uid="uid://d2ua7ihhjll3u" path="res://Items/Container.gd" id="2_ntp3k"]
+[ext_resource type="Script" uid="uid://be3kkdj0rcdl3" path="res://Items/Inventory/inventory_manager.gd" id="3_tki7x"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ip83l"]
 radius = 8.514693

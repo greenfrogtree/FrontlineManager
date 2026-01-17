@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://b3ufs2njognn"]
 
-[ext_resource type="Script" uid="uid://dx688annnmucy" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://dx688annnmucy" path="res://Player/player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://dop6cdph1f3bk" path="res://Assets/Prototypes/PlayerBase.png" id="2_onrkg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hqtel"]
