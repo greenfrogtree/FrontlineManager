@@ -12,3 +12,8 @@ enum Items {
 	AMMO_TENNIS,
 	AMMO_FOOTBALL_A,
 }
+
+enum Enemies {
+	GODOT_FACE,
+	ALIEN
+}

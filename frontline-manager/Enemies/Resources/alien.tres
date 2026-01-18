@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="enemy_resource" load_steps=3 format=3 uid="uid://cxldkyceihred"]
+
+[ext_resource type="Script" uid="uid://ys46l1bqujvc" path="res://Enemies/Resources/enemy_resource.gd" id="1_atyfk"]
+[ext_resource type="Texture2D" uid="uid://i4gnlab4rixe" path="res://Assets/Prototypes/AlienBase.png" id="2_cnfsq"]
+
+[resource]
+script = ExtResource("1_atyfk")
+name = "Alien"
+id = 1
+texture = ExtResource("2_cnfsq")
+health = 5000
+damage = 20
+speed = 50
+metadata/_custom_type_script = "uid://ys46l1bqujvc"

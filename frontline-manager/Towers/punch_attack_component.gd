@@ -13,6 +13,7 @@ func attack(info: TowerAttackInfo):
 	damage_argument.attack_direction = knockback_direction
 	damage_argument.damage = base_damage * info.damage_multiplier
 	damage_argument.knockback = base_knockback * knockback_falloff.sample(info.stamina_percent)
+	print(get_collider(0), get_collision_count(), is_colliding())
 	if get_collider(0).has_method("damage"): get_collider(0).damage(damage_argument)
 	enabled = false
 	attack_complete.emit()
