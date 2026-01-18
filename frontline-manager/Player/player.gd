@@ -140,3 +140,6 @@ func _on_inner_pickup_area_entered(area: Area2D) -> void:
 		if area.object_root.picked_up:
 			area.object_root.taken = true
 	pass # Replace with function body.
+
+func damage(attack):
+	print(attack.damage)

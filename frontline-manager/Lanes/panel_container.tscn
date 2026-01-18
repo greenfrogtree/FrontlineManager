@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://hn4rwg8t48wh"]
 
-[ext_resource type="Script" uid="uid://1l0vulrc43qc" path="res://panel_container.gd" id="1_srtw7"]
+[ext_resource type="Script" uid="uid://1l0vulrc43qc" path="res://Lanes/panel_container.gd" id="1_8givq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_srtw7"]
 bg_color = Color(0.6, 0.6, 0.6, 0.4627451)
@@ -10,4 +10,4 @@ custom_minimum_size = Vector2(32, 32)
 offset_right = 40.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_srtw7")
-script = ExtResource("1_srtw7")
+script = ExtResource("1_8givq")

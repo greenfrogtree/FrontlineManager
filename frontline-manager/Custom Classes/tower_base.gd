@@ -79,7 +79,7 @@ func _on_cooldown_timeout() -> void:
 		attack()
 	else:
 		cooldown_done = true
-	pass # Replace with function body.
+
 func _on_regen_timeout() ->void:
 	if StatusEffects.REGEN in status_effects:
 		status_effects.erase(StatusEffects.REGEN)

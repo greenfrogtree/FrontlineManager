@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://c6rtxq4bexxxu"]
 
-[ext_resource type="Script" uid="uid://cdhgmtap76rsm" path="res://test_dummy.gd" id="1_ms083"]
+[ext_resource type="Script" uid="uid://cdhgmtap76rsm" path="res://Unused & Test Files/test_dummy.gd" id="1_ms083"]
 [ext_resource type="Texture2D" uid="uid://hmg8akffkiqo" path="res://icon.svg" id="2_734sh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jqjso"]

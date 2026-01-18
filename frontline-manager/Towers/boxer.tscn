@@ -1,13 +1,13 @@
 [gd_scene load_steps=18 format=3 uid="uid://d010xgexs212m"]
 
-[ext_resource type="Script" uid="uid://dt400x0h0yhlp" path="res://Custom Classes + Singletons/tower_base.gd" id="1_ve5wo"]
+[ext_resource type="Script" uid="uid://dt400x0h0yhlp" path="res://Custom Classes/tower_base.gd" id="1_ve5wo"]
 [ext_resource type="Texture2D" uid="uid://0c6b7hfah5tx" path="res://Assets/Prototypes/BoxerAttack.png" id="2_gp4rd"]
 [ext_resource type="Texture2D" uid="uid://waow71ymqucn" path="res://Assets/Prototypes/BoxerIdle.png" id="3_tl2eo"]
-[ext_resource type="Script" uid="uid://cm5f3w07svn7" path="res://enemy_detection.gd" id="4_gp4rd"]
-[ext_resource type="Script" uid="uid://h6dh6vl808ea" path="res://punch_attack_component.gd" id="5_tl2eo"]
+[ext_resource type="Script" uid="uid://cm5f3w07svn7" path="res://Towers/enemy_detection.gd" id="4_gp4rd"]
+[ext_resource type="Script" uid="uid://h6dh6vl808ea" path="res://Towers/punch_attack_component.gd" id="5_tl2eo"]
 
 [sub_resource type="Curve" id="Curve_gp4rd"]
-_data = [Vector2(0, 0), 0.0, 2.9142523, 0, 0, Vector2(0.6136364, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, 2.4808993, 0, 0, Vector2(0.6576087, 0.9550562), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Curve" id="Curve_tl2eo"]
@@ -78,6 +78,7 @@ point_count = 2
 [node name="Boxer" type="StaticBody2D" node_paths=PackedStringArray("health_bar", "stamina_bar", "sprite", "collision", "cooldown_timer", "enemy_detection", "attack_component", "regen_timer", "regen_tick_timer")]
 input_pickable = true
 script = ExtResource("1_ve5wo")
+max_health = 40
 max_stamina = 100
 cooldown_length = 1
 stamina_per_attack = 3
@@ -137,7 +138,7 @@ position = Vector2(18, -8)
 shape = SubResource("RectangleShape2D_ve5wo")
 
 [node name="PunchAttackComponent" type="ShapeCast2D" parent="." node_paths=PackedStringArray("tower_base")]
-position = Vector2(1, -6)
+position = Vector2(2, -6)
 shape = SubResource("RectangleShape2D_tl2eo")
 target_position = Vector2(35, 0)
 max_results = 1
