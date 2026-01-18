@@ -4,5 +4,6 @@
 [ext_resource type="Script" uid="uid://byalkvjkcqc3a" path="res://testplacementobj.gd" id="2_j6clm"]
 
 [node name="testplacementobj" type="Sprite2D"]
+self_modulate = Color(1, 1, 1, 0.39215687)
 texture = ExtResource("1_yh2w8")
 script = ExtResource("2_j6clm")

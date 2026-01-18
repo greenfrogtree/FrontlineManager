@@ -6,9 +6,8 @@
 [ext_resource type="Script" uid="uid://sl8yj78oul4" path="res://inventory_display.gd" id="3_7fmhn"]
 [ext_resource type="PackedScene" uid="uid://c6rtxq4bexxxu" path="res://test_dummy.tscn" id="4_1ixuk"]
 [ext_resource type="Resource" uid="uid://beokrfg2oka00" path="res://Item/energydrink.tres" id="4_7fmhn"]
-[ext_resource type="PackedScene" uid="uid://dvke0w6itktja" path="res://lane_manager.tscn" id="5_mbk3n"]
-[ext_resource type="PackedScene" uid="uid://0v0b6g434rns" path="res://grid.tscn" id="7_8y2k3"]
 [ext_resource type="PackedScene" uid="uid://d010xgexs212m" path="res://boxer.tscn" id="5_mbk3n"]
+[ext_resource type="PackedScene" uid="uid://0v0b6g434rns" path="res://grid.tscn" id="7_8y2k3"]
 
 [node name="Node2D" type="Node2D" node_paths=PackedStringArray("lanemang")]
 y_sort_enabled = true
@@ -68,23 +67,13 @@ position = Vector2(81, 13)
 position = Vector2(117, 5)
 
 [node name="LaneManager" parent="." instance=ExtResource("7_8y2k3")]
-position = Vector2(451, -1)
-number_of_lanes = 5
-lane_start_y = 0
-lane_seperation = 30
+offset_left = 451.0
+offset_top = -1.0
+offset_right = 491.0
+offset_bottom = 39.0
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 3.0
 autostart = true
-
-[node name="grid" parent="." instance=ExtResource("7_8y2k3")]
-offset_right = 479.0
-offset_bottom = 270.0
-theme_override_constants/h_separation = 5
-theme_override_constants/v_separation = 5
-columns = 20
-width = 20
-cellWidth = 64
-cellHeight = 64
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

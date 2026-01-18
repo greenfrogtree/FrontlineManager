@@ -1,6 +1,14 @@
 extends Node2D
 
+
+
 @export var lanemang: LaneManager
+const test = preload("res://testplacementobj.tscn")
+var gridsize: Vector2
+
+func _ready() -> void:
+	gridsize = Vector2(lanemang.cellWidth, lanemang.cellHeight)
+
 
 func _on_timer_timeout() -> void:
 	print("diddy")
@@ -14,3 +22,10 @@ func _on_timer_timeout() -> void:
 	enemyinst.global_position = lanemang.get_lane_pos(lane)
 	print(lanemang.get_lane_pos(lane))
 	add_child(enemyinst)
+
+
+#WHO THE FUCK WROTE THIS???? ^^^ - JECHT
+
+
+func _on_grid_gui_input(event: InputEvent):
+	pass
