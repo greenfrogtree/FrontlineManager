@@ -27,6 +27,11 @@ var stamina: int:
 	set(new_value):
 		stamina = max(0, new_value)
 		stamina_bar.value = stamina
+var lane: int:
+	set(new_value):
+		if lane != null and lane != new_value:
+			push_error("Lane Assignment in error with Position-based Lanes")
+		lane = new_value
 var status_effects : Array = []
 enum StatusEffects {
 	REGEN
@@ -48,6 +53,8 @@ func _ready():
 	regen_tick_timer.timeout.connect(_on_regen_tick_timeout)
 	self.mouse_entered.connect(_mouse_entered)
 	self.mouse_exited.connect(_mouse_exited)
+	lane = floor(global_position.y/Global.lane_width)
+	print("lane:" + str(lane))
 func damage(damage_info: AttackInfo):
 	health -= damage_info.damage
 	health_bar.value = health
@@ -66,6 +73,7 @@ func attack():
 	var attack_info = TowerAttackInfo.new()
 	attack_info.damage_multiplier = damage_dropoff.sample(min(float(stamina)/float(max_stamina),1.0))
 	attack_info.stamina_percent = min(float(stamina)/float(max_stamina),1.0)
+	attack_info.lane = lane
 	attack_component.attack(attack_info)
 	sprite.play("attack")
 	cooldown_timer.wait_time = cooldown_dropoff.sample(min(float(stamina)/float(max_stamina),1))
