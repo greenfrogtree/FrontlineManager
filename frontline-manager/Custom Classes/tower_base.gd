@@ -9,6 +9,10 @@ class_name TowerBase
 @export var cooldown_dropoff: Curve
 @export var tower_type: Constants.Towers
 
+#placement area
+@export var rectplacement: Rect2
+
+
 #Node references
 @export var health_bar: ProgressBar
 @export var stamina_bar: ProgressBar
@@ -48,6 +52,7 @@ func _ready():
 	regen_tick_timer.timeout.connect(_on_regen_tick_timeout)
 	self.mouse_entered.connect(_mouse_entered)
 	self.mouse_exited.connect(_mouse_exited)
+
 func damage(damage_info: AttackInfo):
 	health -= damage_info.damage
 	health_bar.value = health
@@ -108,7 +113,7 @@ func mouse_focus_gained():
 	#Higlihgt or something
 func mouse_focus_lost():
 	pass
-	#unhighlihgt or something		
+	#unhighlihgt or something
 func click(player):
 	if (player.global_position - self.global_position).length() > player.give_range:
 		return
@@ -127,3 +132,13 @@ func click(player):
 			status_effects.append(StatusEffects.REGEN)
 			regen_tick_timer.start()
 			regen_timer.start()
+
+
+
+#placement code
+
+func _get_global_rect():
+	return Rect2(global_position - rectplacement.size / 2, rectplacement.size)
+
+func set_on_place():
+	modulate.a = 1.0

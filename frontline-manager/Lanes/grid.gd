@@ -37,7 +37,7 @@ extends GridContainer
 		_remove_grid()
 
 
-const GRID_CELL = preload("uid://hn4rwg8t48wh")
+const GRID_CELL = preload("res://Lanes/panel_container.tscn")
 
 func _create_grid():
 	add_theme_constant_override("h_separation", seperation)

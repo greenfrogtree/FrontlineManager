@@ -5,4 +5,7 @@
 [node name="grid" type="GridContainer"]
 offset_right = 40.0
 offset_bottom = 40.0
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
+columns = 5
 script = ExtResource("1_ebq2e")

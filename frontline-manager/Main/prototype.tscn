@@ -64,24 +64,16 @@ item_info = ExtResource("5_j26eq")
 position = Vector2(81, 13)
 
 [node name="LaneGrid" parent="." instance=ExtResource("8_ac86j")]
-offset_left = 451.0
+offset_left = 1.0
 offset_top = -1.0
-offset_right = 491.0
-offset_bottom = 39.0
+offset_right = 478.0
+offset_bottom = 271.0
+cellWidth = 24
+cellHeight = 24
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 3.0
 autostart = true
-
-[node name="grid" parent="." instance=ExtResource("8_ac86j")]
-offset_right = 479.0
-offset_bottom = 270.0
-theme_override_constants/h_separation = 5
-theme_override_constants/v_separation = 5
-columns = 20
-width = 20
-cellWidth = 64
-cellHeight = 64
 
 [node name="LaneManager" type="Node2D" parent="."]
 position = Vector2(240, 0)
