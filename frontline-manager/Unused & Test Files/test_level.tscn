@@ -1,0 +1,28 @@
+[gd_scene load_steps=9 format=3 uid="uid://c2d5ajn2f78bg"]
+
+[ext_resource type="Script" uid="uid://bljmensxchkwn" path="res://Custom Classes/level_class.gd" id="1_gr3ky"]
+[ext_resource type="Script" uid="uid://cncmxrjpk64dy" path="res://Waves/Custom Resources/round_resource.gd" id="2_p5klv"]
+[ext_resource type="Script" uid="uid://skpnk5113shl" path="res://Waves/Custom Resources/wave_resource.gd" id="3_d05iv"]
+[ext_resource type="Script" uid="uid://bk32s7en60knk" path="res://Waves/Custom Resources/enemy_spawn_resource.gd" id="4_83wk1"]
+[ext_resource type="Resource" uid="uid://da6rs6hxirkpy" path="res://Enemies/Resources/godot_face.tres" id="5_83wk1"]
+
+[sub_resource type="Resource" id="Resource_7jp37"]
+script = ExtResource("4_83wk1")
+lane = 1
+resource = ExtResource("5_83wk1")
+metadata/_custom_type_script = "uid://bk32s7en60knk"
+
+[sub_resource type="Resource" id="Resource_0qef2"]
+script = ExtResource("3_d05iv")
+enemies = Array[ExtResource("4_83wk1")]([SubResource("Resource_7jp37")])
+metadata/_custom_type_script = "uid://skpnk5113shl"
+
+[sub_resource type="Resource" id="Resource_s674f"]
+script = ExtResource("2_p5klv")
+waves = Array[ExtResource("3_d05iv")]([SubResource("Resource_0qef2")])
+metadata/_custom_type_script = "uid://cncmxrjpk64dy"
+
+[node name="LevelClass" type="Node2D"]
+script = ExtResource("1_gr3ky")
+rounds = Array[ExtResource("2_p5klv")]([SubResource("Resource_s674f")])
+metadata/_custom_type_script = "uid://bljmensxchkwn"
