@@ -13,7 +13,7 @@ extends CharacterBody2D
 # =========================
 var input_dir: Vector2 = Vector2.ZERO
 var squashing: bool = false
-
+var lane: int
 # ==========================
 # PICKUP/GiVE VARIABLES
 #===========================
@@ -66,7 +66,7 @@ func _process(delta: float) -> void:
 		reset_squash()
 
 	move_and_slide()
-
+	lane = floor(global_position.y/Global.lane_width)
 # =========================
 # INPUT
 # =========================
