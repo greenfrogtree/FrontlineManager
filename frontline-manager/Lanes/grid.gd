@@ -39,6 +39,10 @@ extends GridContainer
 
 const GRID_CELL = preload("res://Lanes/panel_container.tscn")
 
+func _ready() -> void:
+	_create_grid()
+
+
 func _create_grid():
 	add_theme_constant_override("h_separation", seperation)
 	add_theme_constant_override("v_separation", seperation)
