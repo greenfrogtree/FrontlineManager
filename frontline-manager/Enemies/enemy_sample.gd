@@ -17,14 +17,11 @@ var speed
 func _ready() -> void:
 	if manual_resource != null:
 		load_enemy(manual_resource)
-		lane = floor(global_position.y/Global.lane_width)
 		
-func spawn(spawn_lane: int, enemy_resource):
-	add_to_group("enemy")
-	laneManager = get_node("../LaneManager")
+func spawn(spawn_lane: int, lane_manager):
+	laneManager = lane_manager
 	lane = spawn_lane
 	global_position = laneManager.get_lane_pos(lane)
-	load_enemy(enemy_resource)
 	
 
 func load_enemy(enemy: enemy_resource):
