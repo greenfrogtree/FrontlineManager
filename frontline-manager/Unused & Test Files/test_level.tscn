@@ -5,13 +5,13 @@
 [ext_resource type="Script" uid="uid://bk32s7en60knk" path="res://Waves/Custom Resources/enemy_spawn_resource.gd" id="3_jf6cx"]
 [ext_resource type="Script" uid="uid://skpnk5113shl" path="res://Waves/Custom Resources/wave_resource.gd" id="4_uggpu"]
 [ext_resource type="PackedScene" uid="uid://b3ufs2njognn" path="res://Player/player.tscn" id="5_83lwt"]
-[ext_resource type="PackedScene" uid="uid://c4d5v7eohlfl" path="res://Towers/tennis_ball.tscn" id="5_cowf4"]
+[ext_resource type="PackedScene" uid="uid://c4d5v7eohlfl" path="res://Towers/Tennis/tennis_ball.tscn" id="5_cowf4"]
 [ext_resource type="PackedScene" uid="uid://by5cr47y56030" path="res://Items/Item.tscn" id="6_cowf4"]
 [ext_resource type="Script" uid="uid://sl8yj78oul4" path="res://Items/Inventory/inventory_display.gd" id="7_pri30"]
 [ext_resource type="Resource" uid="uid://beokrfg2oka00" path="res://Items/Resources/energydrink.tres" id="8_1ili4"]
 [ext_resource type="PackedScene" uid="uid://0v0b6g434rns" path="res://Lanes/grid.tscn" id="10_gtl2i"]
 [ext_resource type="Script" uid="uid://dx3kvj2f6pdfm" path="res://Custom Classes/lane_manager.gd" id="11_85qn2"]
-[ext_resource type="PackedScene" uid="uid://cpgm74r7vh1wb" path="res://Towers/tennis_player.tscn" id="12_cowf4"]
+[ext_resource type="PackedScene" uid="uid://cpgm74r7vh1wb" path="res://Towers/Tennis/tennis_player.tscn" id="12_cowf4"]
 
 [sub_resource type="Resource" id="Resource_jf6cx"]
 script = ExtResource("3_jf6cx")

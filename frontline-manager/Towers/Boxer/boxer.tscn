@@ -45,9 +45,7 @@ shape = SubResource("CircleShape2D_ve5wo")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(-3, -36)
 sprite_frames = ExtResource("4_1ia4g")
-animation = &"attack"
-frame = 2
-frame_progress = 1.0
+animation = &"tired_idle"
 
 [node name="HealthBar" type="ProgressBar" parent="."]
 offset_left = -50.0
