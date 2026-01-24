@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://waow71ymqucn"
-path="res://.godot/imported/BoxerIdle.png-95080cae301b8faea34303805e4731f6.ctex"
+uid="uid://d5k7d4wwhxrf"
+path="res://.godot/imported/BoxingBase.png-56bc2a0c1f3300688e03a61a9e92788b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Prototypes/BoxerIdle.png"
-dest_files=["res://.godot/imported/BoxerIdle.png-95080cae301b8faea34303805e4731f6.ctex"]
+source_file="res://Assets/Towers/Boxer/BoxingBase.png"
+dest_files=["res://.godot/imported/BoxingBase.png-56bc2a0c1f3300688e03a61a9e92788b.ctex"]
 
 [params]
 

@@ -32,6 +32,7 @@ var lane: int:
 		if lane != null and lane != new_value:
 			push_error("Lane Assignment in error with Position-based Lanes")
 		lane = new_value
+		enemy_detection.lane = new_value
 var status_effects : Array = []
 enum StatusEffects {
 	REGEN

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d5k7d4wwhxrf"
-path="res://.godot/imported/BoxingBase.png-97bdc90695b559257ec8164e3cd7b0c5.ctex"
+uid="uid://0c6b7hfah5tx"
+path="res://.godot/imported/BoxerAttack.png-0c0323ab196424d7432e8dad8f4856a6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Prototypes/BoxingBase.png"
-dest_files=["res://.godot/imported/BoxingBase.png-97bdc90695b559257ec8164e3cd7b0c5.ctex"]
+source_file="res://Assets/Towers/Boxer/BoxerAttack.png"
+dest_files=["res://.godot/imported/BoxerAttack.png-0c0323ab196424d7432e8dad8f4856a6.ctex"]
 
 [params]
 

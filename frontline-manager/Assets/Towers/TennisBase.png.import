@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dykd3xylhijki"
-path="res://.godot/imported/TennisBase.png-9d4ce3e75fb181be096a191e82239bf3.ctex"
+path="res://.godot/imported/TennisBase.png-d548f2bff474bd4275dcd23ab7290ffe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Prototypes/TennisBase.png"
-dest_files=["res://.godot/imported/TennisBase.png-9d4ce3e75fb181be096a191e82239bf3.ctex"]
+source_file="res://Assets/Towers/TennisBase.png"
+dest_files=["res://.godot/imported/TennisBase.png-d548f2bff474bd4275dcd23ab7290ffe.ctex"]
 
 [params]
 

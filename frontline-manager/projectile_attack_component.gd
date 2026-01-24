@@ -1,0 +1,30 @@
+extends RayCast2D
+signal attack_complete
+@export var attack_distance: float
+@export var max_height: float
+@export var attack_time_to_hit: float
+@export var attack_length: float
+@export var base_damage: int
+@export var base_knockback: int
+@export var knockback_falloff: Curve
+@export var knockback_direction: Vector2 = Vector2(1,0)
+@export var tower_base: TowerBase
+@export var projectile: PackedScene
+func attack(info: TowerAttackInfo):
+
+	await get_tree().create_timer(attack_length).timeout
+	enabled = true
+
+	var damage_argument = AttackInfo.new()
+	damage_argument.attack_direction = knockback_direction
+	damage_argument.damage = base_damage * info.damage_multiplier
+	if knockback_falloff: damage_argument.knockback = base_knockback * knockback_falloff.sample(info.stamina_percent)
+#	print(get_collider(0), get_collision_count(), is_colliding(), get_collider(0).lane)
+	if get_collider() != null and get_collider().lane == info.lane and get_collider().has_method("damage"): 
+		print("attacking")
+		var new_projectile = projectile.instantiate()
+		add_child(new_projectile)
+		new_projectile.damage_argument = damage_argument
+		new_projectile.arc_launch(attack_distance, max_height, attack_time_to_hit)
+
+	attack_complete.emit()
