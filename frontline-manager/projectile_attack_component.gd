@@ -10,7 +10,7 @@ signal attack_complete
 @export var knockback_direction: Vector2 = Vector2(1,0)
 @export var tower_base: TowerBase
 @export var projectile: PackedScene
-
+@export var release_point: Node2D
 
 func attack(info: TowerAttackInfo):
 	await get_tree().create_timer(attack_length).timeout
@@ -24,6 +24,7 @@ func attack(info: TowerAttackInfo):
 	if get_collider() != null and get_collider().lane == info.lane and get_collider().has_method("damage"): 
 		print("attacking")
 		var new_projectile = projectile.instantiate()
+		if release_point != null: new_projectile.global_position = release_point.global_position
 		add_child(new_projectile)
 		new_projectile.damage_argument = damage_argument
 		new_projectile.arc_launch(get_collider().global_position.x-global_position.x, max_height, attack_time_to_hit)

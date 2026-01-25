@@ -20,10 +20,10 @@ point_count = 3
 radius = 9.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u3wxn"]
-size = Vector2(268, 33.75)
+size = Vector2(397, 33.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hwvhx"]
-size = Vector2(483, 20)
+size = Vector2(610.5, 11)
 
 [node name="TennisPlayer" type="StaticBody2D" node_paths=PackedStringArray("health_bar", "stamina_bar", "sprite", "collision", "cooldown_timer", "enemy_detection", "attack_component", "regen_timer", "regen_tick_timer")]
 script = ExtResource("1_hhplu")
@@ -33,6 +33,7 @@ cooldown_length = 1
 stamina_per_attack = 2
 damage_dropoff = SubResource("Curve_i258q")
 cooldown_dropoff = SubResource("Curve_lvqyx")
+tower_type = 3
 health_bar = NodePath("HealthBar")
 stamina_bar = NodePath("StaminaBar")
 sprite = NodePath("AnimatedSprite2D")
@@ -52,7 +53,7 @@ shape = SubResource("CircleShape2D_o2rlv")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(-3, -36)
 sprite_frames = ExtResource("2_swfol")
-animation = &"tired_idle"
+animation = &"attack"
 
 [node name="HealthBar" type="ProgressBar" parent="."]
 offset_left = -50.0
@@ -81,12 +82,12 @@ wait_time = 10.0
 script = ExtResource("4_lu2yw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy Detection" groups=["projectile"]]
-position = Vector2(124, -17.25)
+position = Vector2(188.5, -17.25)
 shape = SubResource("RectangleShape2D_u3wxn")
 
 [node name="ProjectileAttackComponent" type="RayCast2D" parent="." node_paths=PackedStringArray("tower_base")]
 position = Vector2(0, -12)
-target_position = Vector2(258, -1)
+target_position = Vector2(386, -7)
 script = ExtResource("5_41esv")
 attack_distance = 250.0
 max_height = 20.0
@@ -101,7 +102,7 @@ script = ExtResource("7_tvr3q")
 tower = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile Kill Plane" groups=["projectile"]]
-position = Vector2(240.5, 9)
+position = Vector2(312.75, 3.5)
 shape = SubResource("RectangleShape2D_hwvhx")
 
 [connection signal="body_entered" from="Enemy Detection" to="Enemy Detection" method="_on_body_entered"]

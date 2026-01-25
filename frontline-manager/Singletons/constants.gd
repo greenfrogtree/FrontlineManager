@@ -2,7 +2,8 @@ extends Node
 enum Towers {
 	BASEBALL,
 	BOXING,
-	FOOTBALL
+	FOOTBALL,
+	TENNIS
 }
 
 enum Items {

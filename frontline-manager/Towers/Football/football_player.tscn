@@ -1,0 +1,115 @@
+[gd_scene load_steps=12 format=3 uid="uid://b4hixv38ljsa5"]
+
+[ext_resource type="Script" uid="uid://dt400x0h0yhlp" path="res://Custom Classes/tower_base.gd" id="1_sbxwt"]
+[ext_resource type="SpriteFrames" uid="uid://uulbkkdhxe46" path="res://football_sprite_frames.tres" id="2_78x5o"]
+[ext_resource type="Script" uid="uid://cm5f3w07svn7" path="res://Towers/Scripts/enemy_detection.gd" id="3_xk6uk"]
+[ext_resource type="Script" uid="uid://divogkj31yece" path="res://projectile_attack_component.gd" id="4_ghd7w"]
+[ext_resource type="PackedScene" uid="uid://cc48hmw3pptjk" path="res://Towers/Football/football.tscn" id="5_78x5o"]
+[ext_resource type="Script" uid="uid://c2t7frf406kg7" path="res://projectile_kill_plane.gd" id="6_15tym"]
+
+[sub_resource type="Curve" id="Curve_78x5o"]
+_data = [Vector2(0.0068610646, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="Curve" id="Curve_asdea"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0.10120068, 10), 0.0, 0.0, 0, 0, Vector2(0.43910804, 1.8954659), -5.8203306, -5.8203306, 0, 0, Vector2(1, 0.87216663), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o2rlv"]
+radius = 9.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u3wxn"]
+size = Vector2(268, 33.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwvhx"]
+size = Vector2(483, 20)
+
+[node name="FootballPlayer" type="StaticBody2D" node_paths=PackedStringArray("health_bar", "stamina_bar", "sprite", "collision", "cooldown_timer", "enemy_detection", "attack_component", "regen_timer", "regen_tick_timer")]
+script = ExtResource("1_sbxwt")
+max_health = 100
+max_stamina = 100
+cooldown_length = 1
+stamina_per_attack = 2
+damage_dropoff = SubResource("Curve_78x5o")
+cooldown_dropoff = SubResource("Curve_asdea")
+tower_type = 2
+health_bar = NodePath("HealthBar")
+stamina_bar = NodePath("StaminaBar")
+sprite = NodePath("AnimatedSprite2D")
+collision = NodePath("CollisionShape2D")
+cooldown_timer = NodePath("Cooldown")
+enemy_detection = NodePath("Enemy Detection")
+attack_component = NodePath("ProjectileAttackComponent")
+regen_timer = NodePath("RegenTimer")
+regen_tick_timer = NodePath("RegenTimer/RegenTickTimer")
+metadata/_custom_type_script = "uid://dt400x0h0yhlp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+y_sort_enabled = true
+position = Vector2(0, -10)
+shape = SubResource("CircleShape2D_o2rlv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-3, -36)
+sprite_frames = ExtResource("2_78x5o")
+animation = &"idle"
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = -50.0
+offset_top = 5.0
+offset_right = 63.0
+offset_bottom = 12.0
+mouse_filter = 1
+show_percentage = false
+
+[node name="StaminaBar" type="ProgressBar" parent="."]
+offset_left = -49.0
+offset_top = 13.0
+offset_right = 64.0
+offset_bottom = 20.0
+mouse_filter = 1
+show_percentage = false
+
+[node name="Cooldown" type="Timer" parent="."]
+
+[node name="RegenTimer" type="Timer" parent="."]
+wait_time = 10.0
+
+[node name="RegenTickTimer" type="Timer" parent="RegenTimer"]
+
+[node name="Enemy Detection" type="Area2D" parent="."]
+script = ExtResource("3_xk6uk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy Detection" groups=["projectile"]]
+position = Vector2(124, -17.25)
+shape = SubResource("RectangleShape2D_u3wxn")
+
+[node name="ProjectileAttackComponent" type="RayCast2D" parent="." node_paths=PackedStringArray("tower_base", "release_point")]
+position = Vector2(-1, -13)
+target_position = Vector2(259, 1)
+script = ExtResource("4_ghd7w")
+attack_distance = 250.0
+max_height = 20.0
+attack_time_to_hit = 2.0
+attack_length = 0.2
+base_damage = 50
+tower_base = NodePath("..")
+projectile = ExtResource("5_78x5o")
+release_point = NodePath("Release Point")
+metadata/_edit_group_ = true
+
+[node name="Release Point" type="Node2D" parent="ProjectileAttackComponent"]
+position = Vector2(8, -48)
+
+[node name="Projectile Kill Plane" type="Area2D" parent="." node_paths=PackedStringArray("tower")]
+script = ExtResource("6_15tym")
+tower = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile Kill Plane" groups=["projectile"]]
+position = Vector2(240.5, 9)
+shape = SubResource("RectangleShape2D_hwvhx")
+
+[connection signal="body_entered" from="Enemy Detection" to="Enemy Detection" method="_on_body_entered"]
+[connection signal="body_exited" from="Enemy Detection" to="Enemy Detection" method="_on_body_exited"]
+[connection signal="body_entered" from="Projectile Kill Plane" to="Projectile Kill Plane" method="_on_body_entered"]

@@ -11,7 +11,7 @@
 [ext_resource type="Resource" uid="uid://beokrfg2oka00" path="res://Items/Resources/energydrink.tres" id="8_1ili4"]
 [ext_resource type="PackedScene" uid="uid://0v0b6g434rns" path="res://Lanes/grid.tscn" id="10_gtl2i"]
 [ext_resource type="Script" uid="uid://dx3kvj2f6pdfm" path="res://Custom Classes/lane_manager.gd" id="11_85qn2"]
-[ext_resource type="PackedScene" uid="uid://cpgm74r7vh1wb" path="res://Towers/Tennis/tennis_player.tscn" id="12_cowf4"]
+[ext_resource type="PackedScene" uid="uid://b4hixv38ljsa5" path="res://Towers/Football/football_player.tscn" id="12_cowf4"]
 
 [sub_resource type="Resource" id="Resource_jf6cx"]
 script = ExtResource("3_jf6cx")
@@ -115,5 +115,5 @@ lane_seperation = 40
 spawn_offset = 20
 metadata/_custom_type_script = "uid://dx3kvj2f6pdfm"
 
-[node name="TennisPlayer" parent="." instance=ExtResource("12_cowf4")]
-position = Vector2(1, 19)
+[node name="FootballPlayer" parent="." instance=ExtResource("12_cowf4")]
+position = Vector2(10, 24)
