@@ -41,6 +41,7 @@ func assign_lane(idx: int):
 
 func _physics_process(_delta: float) -> void:
 	velocity.x = -1 * speed
+	velocity.y = 0
 	move_and_slide()
 	
 func damage(damage_info: AttackInfo):
