@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://i1vimcr50of0"]
+
+[ext_resource type="Script" uid="uid://diisum8k5l11f" path="res://tower_preview.gd" id="1_yaptl"]
+
+[node name="tower_preview" type="Sprite2D"]
+script = ExtResource("1_yaptl")
+rect = Rect2(0, 0, 1, 1)

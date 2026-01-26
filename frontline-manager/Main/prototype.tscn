@@ -83,4 +83,5 @@ lane_seperation = 40
 spawn_offset = 20
 metadata/_custom_type_script = "uid://dx3kvj2f6pdfm"
 
+[connection signal="gui_input" from="LaneGrid" to="." method="_on_lane_grid_gui_input"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

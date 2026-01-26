@@ -1,11 +1,20 @@
 extends Node2D
 
 @export var lanemang: LaneManager
+
+
+@onready var lane_grid: GridContainer = $LaneGrid
+
+
 var isValid = false
 var object
-var testobj = preload("res://Towers/boxer.tscn")
+
 var targetCell
 var objectCells
+var hover_update_timer = 0.0
+var hover_update_interval = 0.016
+var grid_size: Vector2
+
 #var enemyscene = preload("uid://cjbqiowrhfg10")
 #
 #func _on_timer_timeout() -> void:
@@ -20,48 +29,47 @@ var objectCells
 	#enemyinst.assign_lane(lane)
 	#enemyinst.global_position = lanemang.get_lane_pos(lane)
 	#print(lanemang.get_lane_pos(lane))
-	
+
+func _ready() -> void:
+	grid_size = Vector2(lane_grid.cellWidth, lane_grid.cellHeight)
+
+func _process(delta: float) -> void:
+	hover_update_timer += delta
+	if hover_update_timer >= hover_update_interval:
+		hover_update_timer = 0.0
+		_update_hover_effects()
 
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Select") and not object:
-		var newPlacement = testobj.instantiate()
-		add_child(newPlacement)
-		newPlacement.global_position = get_global_mouse_position()
-		object = newPlacement
-	elif Input.is_action_just_pressed("Select") and isValid:
+		tower_placement(preload("res://icon.svg"))
+	if Input.is_action_just_pressed("Select") and isValid:
 		_place_placement(objectCells)
 
 
-
-func _on_grid_ui_input(event: InputEvent):
-	if not object: return
-	var mouse_position = get_global_mouse_position()
-	var newTargetCell = _get_target_cell(mouse_position)
+func tower_placement(preview: Texture2D):
+	var newobj = preload("res://tower_preview.tscn")
+	var instobj = newobj.instantiate()
+	instobj.texture = preview
+	add_child(instobj)
+	instobj.global_position = get_global_mouse_position()
+	object = instobj
 	
-	if newTargetCell and newTargetCell != targetCell:
-		targetCell = newTargetCell
-		object.global_position = targetCell.global_position + object.rect.size/2
-		
-		_reset_highlight()
-		objectCells = _get_object_cells()
-		isValid = _check_and_highlight_cells(object)
-		
 
 func _get_target_cell(targetPos):
-	for child:Control in lanemang.get_children():
+	for child:Control in lane_grid.get_children():
 		if child.get_global_rect().has_point(targetPos):
 			return child
 
 func _reset_highlight():
-	for child:Control in lanemang.get_children():
+	for child:Control in lane_grid.get_children():
 		child.change_color(Color(0.5, 0.5, 0.5, 0.5))
 		
 
 func _get_object_cells() -> Array:
 	var cells = []
 	
-	for child:Control in lanemang.get_children():
+	for child:Control in lane_grid.get_children():
 		if child.get_global_rect().intersects(object.get_global_rect()):
 			cells.append(child)
 			
@@ -69,8 +77,16 @@ func _get_object_cells() -> Array:
 
 func _check_and_highlight_cells(objectCells: Array):
 	var isValid = true
-	var objectCellCount = (object.rect.size.x/lanemang.x) * (object.rect.size.y/lanemang.y)
+	var objectCellCount = (object.rect.size.x/grid_size.x) * (object.rect.size.y/grid_size.y)
 	
+	if objectCellCount != objectCells.size():
+		isValid = false
+	for cell in objectCells:
+		if cell.full:
+			isValid = false
+			cell.change_color(Color.CRIMSON)
+		else:
+			cell.change_color(Color.GREEN)
 	return isValid
 
 func _place_placement(objectCells):
@@ -83,3 +99,18 @@ func _place_placement(objectCells):
 	
 	_reset_highlight()
 	
+
+
+func _update_hover_effects() -> void:
+	if not object: return
+	var mouse_position = get_global_mouse_position()
+	var newTargetCell = _get_target_cell(mouse_position)
+	
+	if newTargetCell and newTargetCell != targetCell:
+		print("hello")
+		targetCell = newTargetCell
+		object.global_position = targetCell.global_position + object.rect.size/2
+		print(object)
+		_reset_highlight()
+		objectCells = _get_object_cells()
+		isValid = _check_and_highlight_cells(objectCells)
