@@ -1,7 +1,11 @@
 extends Node2D
 
 @export var lanemang: LaneManager
-
+var isValid = false
+var object
+var testobj = preload("res://Towers/boxer.tscn")
+var targetCell
+var objectCells
 #var enemyscene = preload("uid://cjbqiowrhfg10")
 #
 #func _on_timer_timeout() -> void:
@@ -25,7 +29,8 @@ func _input(event: InputEvent) -> void:
 		add_child(newPlacement)
 		newPlacement.global_position = get_global_mouse_position()
 		object = newPlacement
-		
+	elif Input.is_action_just_pressed("Select") and isValid:
+		_place_placement(objectCells)
 
 
 
