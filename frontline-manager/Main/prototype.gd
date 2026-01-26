@@ -6,6 +6,10 @@ var enemyscene = preload("res://Enemies/enemySample.tscn")
 
 var object
 var testobj = preload("res://Towers/boxer.tscn")
+var targetCell
+var objectCells
+var isValid = false
+
 func _on_timer_timeout() -> void:
 	print("diddy")
 	if lanemang.lanes.size() == 0:
@@ -35,8 +39,48 @@ func _on_grid_ui_input(event: InputEvent):
 	if not object: return
 	var mouse_position = get_global_mouse_position()
 	var newTargetCell = _get_target_cell(mouse_position)
+	
+	if newTargetCell and newTargetCell != targetCell:
+		targetCell = newTargetCell
+		object.global_position = targetCell.global_position + object.rect.size/2
+		
+		_reset_highlight()
+		objectCells = _get_object_cells()
+		isValid = _check_and_highlight_cells(object)
+		
 
 func _get_target_cell(targetPos):
 	for child:Control in lanemang.get_children():
 		if child.get_global_rect().has_point(targetPos):
 			return child
+
+func _reset_highlight():
+	for child:Control in lanemang.get_children():
+		child.change_color(Color(0.5, 0.5, 0.5, 0.5))
+		
+
+func _get_object_cells() -> Array:
+	var cells = []
+	
+	for child:Control in lanemang.get_children():
+		if child.get_global_rect().intersects(object.get_global_rect()):
+			cells.append(child)
+			
+	return cells
+
+func _check_and_highlight_cells(objectCells: Array):
+	var isValid = true
+	var objectCellCount = (object.rect.size.x/lanemang.x) * (object.rect.size.y/lanemang.y)
+	
+	return isValid
+
+func _place_placement(objectCells):
+	object.set_on_place()
+	object = null
+	isValid = null
+	
+	for cell in objectCells:
+		cell.full = true
+	
+	_reset_highlight()
+	
