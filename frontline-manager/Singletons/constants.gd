@@ -17,3 +17,8 @@ enum Enemies {
 	GODOT_FACE,
 	ALIEN
 }
+
+enum EventTypes {
+	WAVE,
+	TEXT
+}

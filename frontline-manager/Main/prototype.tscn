@@ -61,7 +61,7 @@ position = Vector2(298, 160)
 item_info = ExtResource("5_j26eq")
 
 [node name="Boxer" parent="." instance=ExtResource("6_q8gw3")]
-position = Vector2(81, 13)
+position = Vector2(88, 25)
 
 [node name="LaneGrid" parent="." instance=ExtResource("8_ac86j")]
 offset_right = 477.0
@@ -76,10 +76,11 @@ wait_time = 3.0
 autostart = true
 
 [node name="LaneManager" type="Node2D" parent="."]
-position = Vector2(240, 0)
+position = Vector2(240, 1)
 script = ExtResource("9_ko8s6")
 number_of_lanes = 3
-lane_start_y = -80
+lane_seperation = 40
+spawn_offset = 20
 metadata/_custom_type_script = "uid://dx3kvj2f6pdfm"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

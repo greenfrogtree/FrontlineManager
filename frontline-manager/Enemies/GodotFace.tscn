@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://bhqbrofu1bcmi"]
+
+[ext_resource type="Script" uid="uid://cp202c61jfrkq" path="res://Enemies/enemy_sample.gd" id="1_ovt26"]
+[ext_resource type="Texture2D" uid="uid://hmg8akffkiqo" path="res://icon.svg" id="2_ko62w"]
+[ext_resource type="Resource" uid="uid://da6rs6hxirkpy" path="res://Enemies/Resources/godot_face.tres" id="2_p6cm2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c4avy"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aj2i8"]
+size = Vector2(20, 31.5)
+
+[node name="enemy" type="CharacterBody2D" groups=["enemy"]]
+script = ExtResource("1_ovt26")
+manual_resource = ExtResource("2_p6cm2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." groups=["enemy"]]
+position = Vector2(0, -15)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_ko62w")
+
+[node name="Area2D" type="Area2D" parent="." groups=["enemy"]]
+position = Vector2(0, -15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_c4avy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -15.25)
+shape = SubResource("RectangleShape2D_aj2i8")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
