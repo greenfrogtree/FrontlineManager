@@ -11,6 +11,7 @@ signal attack_complete
 @export var tower_base: TowerBase
 @export var projectile: PackedScene
 @export var release_point: Node2D
+@export var drop_distance: float = 0
 
 func attack(info: TowerAttackInfo):
 	await get_tree().create_timer(attack_length).timeout
@@ -27,6 +28,8 @@ func attack(info: TowerAttackInfo):
 		if release_point != null: new_projectile.global_position = release_point.global_position
 		add_child(new_projectile)
 		new_projectile.damage_argument = damage_argument
-		new_projectile.arc_launch(get_collider().global_position.x-global_position.x, max_height, attack_time_to_hit)
+		if drop_distance != 0: 
+			new_projectile.arc_drop_launch(get_collider().global_position.x-global_position.x, drop_distance, max_height, get_collider().velocity.x)
+		else: new_projectile.arc_launch(get_collider().global_position.x-global_position.x, max_height, get_collider().velocity.x)
 
 	attack_complete.emit()

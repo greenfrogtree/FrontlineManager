@@ -21,11 +21,22 @@ func _on_hurt_box_body_entered(body: Node2D) -> void:
 func die():
 	queue_free()
 
-func arc_launch(x_distance: float, y_max: float, time: float):
+func arc_launch(x_distance: float, y_max: float, target_velocity: float):
 	gravity_scale = 1
 	var start_velocity := Vector2(0,0)
 	start_velocity.y = -sqrt(2 * gravity * y_max) #physics magic
-	start_velocity.x = (x_distance/(2*sqrt(2* y_max/gravity)))
+	var time = (2*sqrt(2* y_max/gravity))
+	x_distance += time * target_velocity
+	start_velocity.x = (x_distance/time)
+	linear_velocity = start_velocity
+	
+func arc_drop_launch(dx: float, dy: float, y_max: float, target_velocity: float):
+	gravity_scale = 1
+	var start_velocity := Vector2(0,0)
+	start_velocity.y = -sqrt(2 * gravity * y_max) #physics magic
+	var time = (sqrt(2 * gravity * y_max) + sqrt(2*gravity* (y_max - dy)))/gravity
+	dx += time * target_velocity
+	start_velocity.x = (dx/time)
 	linear_velocity = start_velocity
 func straight_launch(speed: float):
 	gravity_scale = 0

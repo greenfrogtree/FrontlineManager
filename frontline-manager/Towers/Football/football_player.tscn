@@ -97,6 +97,7 @@ base_damage = 50
 tower_base = NodePath("..")
 projectile = ExtResource("5_78x5o")
 release_point = NodePath("Release Point")
+drop_distance = -40.0
 metadata/_edit_group_ = true
 
 [node name="Release Point" type="Node2D" parent="ProjectileAttackComponent"]
