@@ -1,16 +1,17 @@
-[gd_scene load_steps=15 format=3 uid="uid://c2d5ajn2f78bg"]
+[gd_scene load_steps=16 format=3 uid="uid://c2d5ajn2f78bg"]
 
 [ext_resource type="Script" uid="uid://bljmensxchkwn" path="res://Custom Classes/level_class.gd" id="1_gr3ky"]
 [ext_resource type="Script" uid="uid://c1if6kcxuwobk" path="res://Waves/Custom Resources/event_resource.gd" id="2_8dhk6"]
 [ext_resource type="Script" uid="uid://bk32s7en60knk" path="res://Waves/Custom Resources/enemy_spawn_resource.gd" id="3_jf6cx"]
 [ext_resource type="Script" uid="uid://skpnk5113shl" path="res://Waves/Custom Resources/wave_resource.gd" id="4_uggpu"]
 [ext_resource type="PackedScene" uid="uid://b3ufs2njognn" path="res://Player/player.tscn" id="5_83lwt"]
+[ext_resource type="PackedScene" uid="uid://c4d5v7eohlfl" path="res://Towers/Tennis/tennis_ball.tscn" id="5_cowf4"]
 [ext_resource type="PackedScene" uid="uid://by5cr47y56030" path="res://Items/Item.tscn" id="6_cowf4"]
 [ext_resource type="Script" uid="uid://sl8yj78oul4" path="res://Items/Inventory/inventory_display.gd" id="7_pri30"]
 [ext_resource type="Resource" uid="uid://beokrfg2oka00" path="res://Items/Resources/energydrink.tres" id="8_1ili4"]
-[ext_resource type="PackedScene" uid="uid://d010xgexs212m" path="res://Towers/boxer.tscn" id="9_gjiwu"]
 [ext_resource type="PackedScene" uid="uid://0v0b6g434rns" path="res://Lanes/grid.tscn" id="10_gtl2i"]
 [ext_resource type="Script" uid="uid://dx3kvj2f6pdfm" path="res://Custom Classes/lane_manager.gd" id="11_85qn2"]
+[ext_resource type="PackedScene" uid="uid://b4hixv38ljsa5" path="res://Towers/Football/football_player.tscn" id="12_cowf4"]
 
 [sub_resource type="Resource" id="Resource_jf6cx"]
 script = ExtResource("3_jf6cx")
@@ -33,6 +34,9 @@ events = Array[ExtResource("2_8dhk6")]([SubResource("Resource_8dhk6")])
 player = NodePath("CharacterBody2D")
 lane_manager = NodePath("LaneManager")
 metadata/_custom_type_script = "uid://bljmensxchkwn"
+
+[node name="TennisBall" parent="." instance=ExtResource("5_cowf4")]
+position = Vector2(44, 6)
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("5_83lwt")]
 
@@ -80,9 +84,6 @@ position = Vector2(264, 198)
 position = Vector2(298, 160)
 item_info = ExtResource("8_1ili4")
 
-[node name="Boxer" parent="." instance=ExtResource("9_gjiwu")]
-position = Vector2(88, 25)
-
 [node name="LaneGrid" parent="." instance=ExtResource("10_gtl2i")]
 offset_left = 451.0
 offset_top = -1.0
@@ -113,3 +114,6 @@ number_of_lanes = 3
 lane_seperation = 40
 spawn_offset = 20
 metadata/_custom_type_script = "uid://dx3kvj2f6pdfm"
+
+[node name="FootballPlayer" parent="." instance=ExtResource("12_cowf4")]
+position = Vector2(10, 24)

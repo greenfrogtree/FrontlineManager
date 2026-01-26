@@ -32,6 +32,7 @@ var lane: int:
 		if lane != null and lane != new_value:
 			push_error("Lane Assignment in error with Position-based Lanes")
 		lane = new_value
+		enemy_detection.lane = new_value
 var status_effects : Array = []
 enum StatusEffects {
 	REGEN
@@ -56,12 +57,15 @@ func _ready():
 	lane = floor(global_position.y/Global.lane_width)
 	print("lane:" + str(lane))
 func damage(damage_info: AttackInfo):
+	sprite.play("hurt")
 	health -= damage_info.damage
 	health_bar.value = health
 	if health <= 0:
 		die()
 		
 func die():
+	sprite.play("death")
+	await sprite.animation_finished
 	queue_free()
 	#Placeholder, surely there's a better thing to do when they die
 func enemy_detected():
@@ -98,7 +102,8 @@ func _on_regen_tick_timeout() -> void:
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if sprite.animation == "attack":
-		sprite.play("idle")
+		if stamina >=50: sprite.play("idle")
+		else: sprite.play ("tired_idle")
 	pass # Replace with function body.
 
 

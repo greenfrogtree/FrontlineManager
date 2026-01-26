@@ -4,16 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://my8j7x4snaey" path="res://Assets/Placeholders/Placeholder1616(2).png" id="2_f6hqo"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yvwos"]
+radius = 10.049875
 
-[node name="TennisBall" type="RigidBody2D" node_paths=PackedStringArray("collision", "hurt_box", "sprite")]
+[node name="TennisBall" type="RigidBody2D" node_paths=PackedStringArray("hurt_box", "sprite") groups=["projectile"]]
+can_sleep = false
 script = ExtResource("1_wrl5w")
-collision = NodePath("CollisionShape2D")
 hurt_box = NodePath("HurtBox")
 sprite = NodePath("Sprite2D")
 metadata/_custom_type_script = "uid://e73jg7lxuj5i"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_yvwos")
+disabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_f6hqo")
