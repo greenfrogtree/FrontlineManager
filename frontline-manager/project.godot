@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Frontline Manager"
-run/main_scene="uid://de8v544acreyf"
+run/main_scene="uid://c2d5ajn2f78bg"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
 

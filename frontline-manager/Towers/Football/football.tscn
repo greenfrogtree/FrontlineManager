@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://cc48hmw3pptjk"]
+
+[ext_resource type="Script" uid="uid://e73jg7lxuj5i" path="res://Custom Classes/horizontal_projectile_base.gd" id="1_onxly"]
+[ext_resource type="Texture2D" uid="uid://dm5gei1pfdkfv" path="res://Assets/Placeholders/Placeholder1616(3).png" id="2_osvy6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yvwos"]
+radius = 18.248287
+
+[node name="TennisBall" type="RigidBody2D" node_paths=PackedStringArray("hurt_box", "sprite") groups=["projectile"]]
+can_sleep = false
+script = ExtResource("1_onxly")
+hurt_box = NodePath("HurtBox")
+sprite = NodePath("Sprite2D")
+metadata/_custom_type_script = "uid://e73jg7lxuj5i"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_yvwos")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_osvy6")
+
+[node name="HurtBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+shape = SubResource("CircleShape2D_yvwos")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="HurtBox" to="." method="_on_hurt_box_body_entered"]
