@@ -11,7 +11,7 @@ enum Items {
 	STAMINA_UP,
 	REGEN,
 	AMMO_TENNIS,
-	AMMO_FOOTBALL_A,
+	AMMO_FOOTBALL,
 }
 
 enum Enemies {

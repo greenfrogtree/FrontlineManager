@@ -8,15 +8,19 @@ class_name TowerBase
 @export var damage_dropoff: Curve
 @export var cooldown_dropoff: Curve
 @export var tower_type: Constants.Towers
-
+@export var accepted_items: Array[Constants.Items] = [Constants.Items.HEALTH_UP, Constants.Items.STAMINA_UP, Constants.Items.REGEN]
+@export var ammunition: ammunition_resource
 #Node references
 @export var health_bar: ProgressBar
 @export var stamina_bar: ProgressBar
+@export var ammo_bar: GridContainer
 @export var sprite: AnimatedSprite2D
 @export var collision: CollisionShape2D
 @export var cooldown_timer: Timer
 @export var enemy_detection: Node2D
 @export var attack_component: Node2D
+var ammo_icon := load("uid://dbxuovbjjxfnx")
+var ammo_icons := []
 #@export var hurt_box: Area2D Currently unecessary? Not sure, we'll see if we need separate hurtbox besides base StaticBody
 #Add something here for animations
 var health: int:
@@ -27,6 +31,20 @@ var stamina: int:
 	set(new_value):
 		stamina = max(0, new_value)
 		stamina_bar.value = stamina
+var ammo: int:
+	set(new_value):
+		if new_value > ammo:
+			for i in range(new_value - ammo):
+				var new_icon = ammo_icon.instantiate()
+				new_icon.texture = ammunition.ui_icon
+				ammo_bar.add_child(new_icon)
+				ammo_icons.append(new_icon)
+		if new_value < ammo:
+			for i in range(ammo - new_value):
+				if i != null: ammo_icons.pop_back().queue_free()
+		ammo = new_value		
+			
+	
 var lane: int:
 	set(new_value):
 		if lane != null and lane != new_value:
@@ -45,6 +63,7 @@ func _ready():
 	stamina = max_stamina
 	health_bar.max_value = max_health
 	health_bar.value = health
+	ammo = ammunition.starting_quanitity
 	cooldown_timer.wait_time = cooldown_length
 	cooldown_timer.start()
 	enemy_detection.enemy_detected.connect(enemy_detected)
@@ -73,6 +92,10 @@ func enemy_detected():
 		attack()
 
 func attack():
+	if ammunition != null: #Check if it uses ammunition
+		if ammo <= 0: #Check if ammo
+			return
+		ammo -= 1
 	cooldown_done = false
 	var attack_info = TowerAttackInfo.new()
 	attack_info.damage_multiplier = damage_dropoff.sample(min(float(stamina)/float(max_stamina),1.0))
@@ -127,10 +150,14 @@ func click(player):
 		return
 	if Global.slot_inventory.size() < 1: return
 	var item_id = Global.slot_inventory[player.cur_slot].id
+	if !item_id in accepted_items: #Check if item is accepted
+		return
 	Global.slot_inventory.pop_at(player.cur_slot)
 	SignalBus.inventory_changed.emit()
 	if player.cur_slot > Global.slot_inventory.size():
 		player.cur_slot = Global.slot_inventory.size()-1
+	if item_id == ammunition.id:
+		ammo += 1
 	match item_id:
 		Constants.Items.HEALTH_UP:
 			health += 30
@@ -140,3 +167,4 @@ func click(player):
 			status_effects.append(StatusEffects.REGEN)
 			regen_tick_timer.start()
 			regen_timer.start()
+	

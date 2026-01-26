@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://c2d5ajn2f78bg"]
+[gd_scene load_steps=19 format=3 uid="uid://c2d5ajn2f78bg"]
 
 [ext_resource type="Script" uid="uid://bljmensxchkwn" path="res://Custom Classes/level_class.gd" id="1_gr3ky"]
 [ext_resource type="Script" uid="uid://c1if6kcxuwobk" path="res://Waves/Custom Resources/event_resource.gd" id="2_8dhk6"]
@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://by5cr47y56030" path="res://Items/Item.tscn" id="6_cowf4"]
 [ext_resource type="Script" uid="uid://sl8yj78oul4" path="res://Items/Inventory/inventory_display.gd" id="7_pri30"]
 [ext_resource type="Resource" uid="uid://beokrfg2oka00" path="res://Items/Resources/energydrink.tres" id="8_1ili4"]
+[ext_resource type="Script" uid="uid://c7a2h6ywodkid" path="res://Items/Resources/item_resource.gd" id="9_1ili4"]
+[ext_resource type="Texture2D" uid="uid://s8wkg8qggdtb" path="res://Assets/Towers/Football/FootballIcon.png" id="10_gjiwu"]
 [ext_resource type="PackedScene" uid="uid://0v0b6g434rns" path="res://Lanes/grid.tscn" id="10_gtl2i"]
 [ext_resource type="Script" uid="uid://dx3kvj2f6pdfm" path="res://Custom Classes/lane_manager.gd" id="11_85qn2"]
 [ext_resource type="PackedScene" uid="uid://b4hixv38ljsa5" path="res://Towers/Football/football_player.tscn" id="12_cowf4"]
@@ -27,6 +29,14 @@ metadata/_custom_type_script = "uid://skpnk5113shl"
 script = ExtResource("2_8dhk6")
 wave = SubResource("Resource_w8q7j")
 metadata/_custom_type_script = "uid://c1if6kcxuwobk"
+
+[sub_resource type="Resource" id="Resource_gtl2i"]
+script = ExtResource("9_1ili4")
+name = "Football"
+id = 4
+sprite = ExtResource("10_gjiwu")
+description = "Football for football player"
+metadata/_custom_type_script = "uid://c7a2h6ywodkid"
 
 [node name="LevelClass" type="Node2D" node_paths=PackedStringArray("player", "lane_manager")]
 script = ExtResource("1_gr3ky")
@@ -75,7 +85,7 @@ script = ExtResource("7_pri30")
 
 [node name="Node2D2" parent="." instance=ExtResource("6_cowf4")]
 position = Vector2(205, 163)
-item_info = ExtResource("8_1ili4")
+item_info = SubResource("Resource_gtl2i")
 
 [node name="Node2D3" parent="." instance=ExtResource("6_cowf4")]
 position = Vector2(264, 198)

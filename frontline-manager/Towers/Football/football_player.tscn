@@ -1,20 +1,26 @@
-[gd_scene load_steps=12 format=3 uid="uid://b4hixv38ljsa5"]
+[gd_scene load_steps=15 format=3 uid="uid://b4hixv38ljsa5"]
 
 [ext_resource type="Script" uid="uid://dt400x0h0yhlp" path="res://Custom Classes/tower_base.gd" id="1_sbxwt"]
-[ext_resource type="SpriteFrames" uid="uid://uulbkkdhxe46" path="res://football_sprite_frames.tres" id="2_78x5o"]
+[ext_resource type="SpriteFrames" uid="uid://uulbkkdhxe46" path="res://Assets/Towers/Football/football_sprite_frames.tres" id="2_78x5o"]
+[ext_resource type="Curve" uid="uid://tr4qjsd6ooex" path="res://Towers/Football/football_damage_dropoff.tres" id="2_asdea"]
+[ext_resource type="Script" uid="uid://cdgt18mt78tub" path="res://Towers/Ammunition/ammunition_resource.gd" id="3_u3dnv"]
 [ext_resource type="Script" uid="uid://cm5f3w07svn7" path="res://Towers/Scripts/enemy_detection.gd" id="3_xk6uk"]
 [ext_resource type="Script" uid="uid://divogkj31yece" path="res://projectile_attack_component.gd" id="4_ghd7w"]
+[ext_resource type="Texture2D" uid="uid://s8wkg8qggdtb" path="res://Assets/Towers/Football/FootballIcon.png" id="4_sn0gj"]
 [ext_resource type="PackedScene" uid="uid://cc48hmw3pptjk" path="res://Towers/Football/football.tscn" id="5_78x5o"]
 [ext_resource type="Script" uid="uid://c2t7frf406kg7" path="res://projectile_kill_plane.gd" id="6_15tym"]
-
-[sub_resource type="Curve" id="Curve_78x5o"]
-_data = [Vector2(0.0068610646, 1), 0.0, 0.0, 0, 0]
-point_count = 1
 
 [sub_resource type="Curve" id="Curve_asdea"]
 _limits = [0.0, 10.0, 0.0, 1.0]
 _data = [Vector2(0.10120068, 10), 0.0, 0.0, 0, 0, Vector2(0.43910804, 1.8954659), -5.8203306, -5.8203306, 0, 0, Vector2(1, 0.87216663), 0.0, 0.0, 0, 0]
 point_count = 3
+
+[sub_resource type="Resource" id="Resource_sn0gj"]
+script = ExtResource("3_u3dnv")
+id = 4
+ui_icon = ExtResource("4_sn0gj")
+starting_quanitity = 10
+metadata/_custom_type_script = "uid://cdgt18mt78tub"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o2rlv"]
 radius = 9.0
@@ -25,17 +31,20 @@ size = Vector2(268, 33.75)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hwvhx"]
 size = Vector2(483, 20)
 
-[node name="FootballPlayer" type="StaticBody2D" node_paths=PackedStringArray("health_bar", "stamina_bar", "sprite", "collision", "cooldown_timer", "enemy_detection", "attack_component", "regen_timer", "regen_tick_timer")]
+[node name="FootballPlayer" type="StaticBody2D" node_paths=PackedStringArray("health_bar", "stamina_bar", "ammo_bar", "sprite", "collision", "cooldown_timer", "enemy_detection", "attack_component", "regen_timer", "regen_tick_timer")]
 script = ExtResource("1_sbxwt")
 max_health = 100
 max_stamina = 100
 cooldown_length = 1
 stamina_per_attack = 2
-damage_dropoff = SubResource("Curve_78x5o")
+damage_dropoff = ExtResource("2_asdea")
 cooldown_dropoff = SubResource("Curve_asdea")
 tower_type = 2
+accepted_items = Array[int]([0, 1, 2, 4])
+ammunition = SubResource("Resource_sn0gj")
 health_bar = NodePath("HealthBar")
 stamina_bar = NodePath("StaminaBar")
+ammo_bar = NodePath("AmmoBar")
 sprite = NodePath("AnimatedSprite2D")
 collision = NodePath("CollisionShape2D")
 cooldown_timer = NodePath("Cooldown")
@@ -53,7 +62,7 @@ shape = SubResource("CircleShape2D_o2rlv")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(-3, -36)
 sprite_frames = ExtResource("2_78x5o")
-animation = &"idle"
+animation = &"hurt"
 
 [node name="HealthBar" type="ProgressBar" parent="."]
 offset_left = -50.0
@@ -70,6 +79,13 @@ offset_right = 64.0
 offset_bottom = 20.0
 mouse_filter = 1
 show_percentage = false
+
+[node name="AmmoBar" type="GridContainer" parent="."]
+offset_left = -47.0
+offset_top = 21.0
+offset_right = 60.0
+offset_bottom = 40.0
+columns = 20
 
 [node name="Cooldown" type="Timer" parent="."]
 

@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=3 uid="uid://cpgm74r7vh1wb"]
 
 [ext_resource type="Script" uid="uid://dt400x0h0yhlp" path="res://Custom Classes/tower_base.gd" id="1_hhplu"]
-[ext_resource type="SpriteFrames" uid="uid://bwhq3736c82sw" path="res://tennis_sprite_frames.tres" id="2_swfol"]
+[ext_resource type="SpriteFrames" uid="uid://bwhq3736c82sw" path="res://Assets/Towers/Tennis/tennis_sprite_frames.tres" id="2_swfol"]
 [ext_resource type="Script" uid="uid://cm5f3w07svn7" path="res://Towers/Scripts/enemy_detection.gd" id="4_lu2yw"]
 [ext_resource type="Script" uid="uid://divogkj31yece" path="res://projectile_attack_component.gd" id="5_41esv"]
 [ext_resource type="PackedScene" uid="uid://c4d5v7eohlfl" path="res://Towers/Tennis/tennis_ball.tscn" id="6_2kxto"]
@@ -34,6 +34,7 @@ stamina_per_attack = 2
 damage_dropoff = SubResource("Curve_i258q")
 cooldown_dropoff = SubResource("Curve_lvqyx")
 tower_type = 3
+accepted_items = Array[int]([0, 1, 2, 3])
 health_bar = NodePath("HealthBar")
 stamina_bar = NodePath("StaminaBar")
 sprite = NodePath("AnimatedSprite2D")
