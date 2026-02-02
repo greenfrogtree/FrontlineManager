@@ -1,7 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://i1vimcr50of0"]
+[gd_scene format=3 uid="uid://i1vimcr50of0"]
 
+[ext_resource type="Texture2D" uid="uid://hmg8akffkiqo" path="res://icon.svg" id="1_sbyxb"]
 [ext_resource type="Script" uid="uid://diisum8k5l11f" path="res://tower_preview.gd" id="1_yaptl"]
 
-[node name="tower_preview" type="Sprite2D"]
+[node name="tower_preview" type="Sprite2D" unique_id=904781891]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_sbyxb")
 script = ExtResource("1_yaptl")
-rect = Rect2(0, 0, 1, 1)
+rect = Rect2(0, 0, 50, 50)

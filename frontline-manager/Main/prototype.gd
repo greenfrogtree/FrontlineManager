@@ -8,7 +8,7 @@ extends Node2D
 
 var isValid = false
 var object
-
+var objectpos
 var targetCell
 var objectCells
 var hover_update_timer = 0.0
@@ -44,7 +44,10 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Select") and not object:
 		tower_placement(preload("res://icon.svg"))
 	if Input.is_action_just_pressed("Select") and isValid:
-		_place_placement(objectCells)
+		_place_placement(objectCells, objectpos)
+	
+	
+	print(isValid)
 
 
 func tower_placement(preview: Texture2D):
@@ -87,13 +90,15 @@ func _check_and_highlight_cells(objectCells: Array):
 			cell.change_color(Color.CRIMSON)
 		else:
 			cell.change_color(Color.GREEN)
+			print(isValid)
 	return isValid
 
-func _place_placement(objectCells):
-	object.set_on_place()
+func _place_placement(objectCells, objectposreal):
+	object.set_on_place(objectposreal)
 	object = null
 	isValid = null
-	
+
+
 	for cell in objectCells:
 		cell.full = true
 	
@@ -107,10 +112,9 @@ func _update_hover_effects() -> void:
 	var newTargetCell = _get_target_cell(mouse_position)
 	
 	if newTargetCell and newTargetCell != targetCell:
-		print("hello")
 		targetCell = newTargetCell
-		object.global_position = targetCell.global_position + object.rect.size/2
-		print(object)
+		objectpos = targetCell.global_position + object.rect.size/2
+		object.global_position = objectpos
 		_reset_highlight()
 		objectCells = _get_object_cells()
 		isValid = _check_and_highlight_cells(objectCells)
