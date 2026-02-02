@@ -64,24 +64,16 @@ item_info = ExtResource("5_j26eq")
 position = Vector2(88, 25)
 
 [node name="LaneGrid" parent="." instance=ExtResource("8_ac86j")]
-offset_left = 451.0
-offset_top = -1.0
-offset_right = 491.0
-offset_bottom = 39.0
+offset_right = 477.0
+offset_bottom = 271.0
+columns = 9
+width = 9
+cellWidth = 50
+cellHeight = 50
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 3.0
 autostart = true
-
-[node name="grid" parent="." instance=ExtResource("8_ac86j")]
-offset_right = 479.0
-offset_bottom = 270.0
-theme_override_constants/h_separation = 5
-theme_override_constants/v_separation = 5
-columns = 20
-width = 20
-cellWidth = 64
-cellHeight = 64
 
 [node name="LaneManager" type="Node2D" parent="."]
 position = Vector2(240, 1)
@@ -91,4 +83,5 @@ lane_seperation = 40
 spawn_offset = 20
 metadata/_custom_type_script = "uid://dx3kvj2f6pdfm"
 
+[connection signal="gui_input" from="LaneGrid" to="." method="_on_lane_grid_gui_input"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

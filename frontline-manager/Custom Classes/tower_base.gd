@@ -8,6 +8,11 @@ class_name TowerBase
 @export var damage_dropoff: Curve
 @export var cooldown_dropoff: Curve
 @export var tower_type: Constants.Towers
+
+#placement area
+@export var rectplacement: Rect2
+
+
 @export var accepted_items: Array[Constants.Items] = [Constants.Items.HEALTH_UP, Constants.Items.STAMINA_UP, Constants.Items.REGEN]
 @export var ammunition: ammunition_resource
 #Node references
@@ -144,7 +149,7 @@ func mouse_focus_gained():
 	#Higlihgt or something
 func mouse_focus_lost():
 	pass
-	#unhighlihgt or something		
+	#unhighlihgt or something
 func click(player):
 	if (player.global_position - self.global_position).length() > player.give_range:
 		return
@@ -167,4 +172,14 @@ func click(player):
 			status_effects.append(StatusEffects.REGEN)
 			regen_tick_timer.start()
 			regen_timer.start()
+
+
+
+#placement code
+
+func _get_global_rect():
+	return Rect2(global_position - rectplacement.size / 2, rectplacement.size)
+
+func set_on_place():
+	modulate.a = 1.0
 	
