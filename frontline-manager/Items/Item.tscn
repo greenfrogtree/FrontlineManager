@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://by5cr47y56030"]
+[gd_scene format=3 uid="uid://by5cr47y56030"]
 
 [ext_resource type="Script" uid="uid://ws1e0cay1x2t" path="res://Items/Item.gd" id="1_aao82"]
 [ext_resource type="Resource" uid="uid://bhmh83s1hjx81" path="res://Items/Resources/water.tres" id="2_bya13"]
@@ -8,7 +8,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_ip83l"]
 radius = 8.514693
 
-[node name="Node2D" type="Node2D" node_paths=PackedStringArray("sprite", "inventory_manager", "collision") groups=["pickup"]]
+[node name="Node2D" type="Node2D" unique_id=480976834 node_paths=PackedStringArray("sprite", "inventory_manager", "collision") groups=["pickup"]]
 script = ExtResource("1_aao82")
 bounce_distance = 10.0
 sprite = NodePath("Sprite2D")
@@ -17,18 +17,18 @@ collision = NodePath("Area2D/CollisionShape2D")
 max_speed = 1000.0
 item_info = ExtResource("2_bya13")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1686176849]
 
-[node name="Area2D" type="Area2D" parent="." node_paths=PackedStringArray("object_root") groups=["pickup"]]
+[node name="Area2D" type="Area2D" parent="." unique_id=1816650657 node_paths=PackedStringArray("object_root") groups=["pickup"]]
 position = Vector2(-16.5, -16.5)
 script = ExtResource("2_ntp3k")
 object_root = NodePath("..")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=202886704]
 position = Vector2(16, 17)
 shape = SubResource("CircleShape2D_ip83l")
 
-[node name="InventoryManager" type="Node2D" parent="."]
+[node name="InventoryManager" type="Node2D" parent="." unique_id=2135242815]
 script = ExtResource("3_tki7x")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

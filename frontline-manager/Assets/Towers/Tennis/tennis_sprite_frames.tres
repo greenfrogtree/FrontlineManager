@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=19 format=3 uid="uid://bwhq3736c82sw"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://bwhq3736c82sw"]
 
 [ext_resource type="Texture2D" uid="uid://bw1c18283w71j" path="res://Assets/Towers/Tennis/TennisAttack.png" id="1_o3m4v"]
 [ext_resource type="Texture2D" uid="uid://c3ettdita86ae" path="res://Assets/Towers/Tennis/TennisDeath.png" id="2_xgcen"]

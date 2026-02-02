@@ -68,7 +68,7 @@ func _ready():
 	stamina = max_stamina
 	health_bar.max_value = max_health
 	health_bar.value = health
-	ammo = ammunition.starting_quanitity
+	if ammunition: ammo = ammunition.starting_quanitity
 	cooldown_timer.wait_time = cooldown_length
 	cooldown_timer.start()
 	enemy_detection.enemy_detected.connect(enemy_detected)

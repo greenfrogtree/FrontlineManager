@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=16 format=3 uid="uid://uulbkkdhxe46"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://uulbkkdhxe46"]
 
 [ext_resource type="Texture2D" uid="uid://dkfcbw1x3ggbh" path="res://Assets/Towers/Football/FootballThrow.png" id="1_3udgp"]
 [ext_resource type="Texture2D" uid="uid://bvhdqkgp76nsw" path="res://Assets/Towers/Football/FootballBase.png" id="2_x4d65"]

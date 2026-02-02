@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="enemy_resource" load_steps=3 format=3 uid="uid://da6rs6hxirkpy"]
+[gd_resource type="Resource" script_class="enemy_resource" format=3 uid="uid://da6rs6hxirkpy"]
 
 [ext_resource type="Script" uid="uid://ys46l1bqujvc" path="res://Enemies/Resources/enemy_resource.gd" id="1_gi1xq"]
 [ext_resource type="Texture2D" uid="uid://hmg8akffkiqo" path="res://icon.svg" id="2_kigf2"]

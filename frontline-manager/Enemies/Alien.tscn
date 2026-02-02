@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://c220bq6h26ccd"]
+[gd_scene format=3 uid="uid://c220bq6h26ccd"]
 
 [ext_resource type="Script" uid="uid://cp202c61jfrkq" path="res://Enemies/enemy_sample.gd" id="1_j2bhm"]
 [ext_resource type="Resource" uid="uid://cxldkyceihred" path="res://Enemies/Resources/alien.tres" id="2_j2bhm"]
@@ -10,26 +10,26 @@ size = Vector2(32, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aj2i8"]
 size = Vector2(20, 31.5)
 
-[node name="enemy" type="CharacterBody2D" groups=["enemy"]]
+[node name="enemy" type="CharacterBody2D" unique_id=787598711 groups=["enemy"]]
 script = ExtResource("1_j2bhm")
 manual_resource = ExtResource("2_j2bhm")
 
-[node name="Sprite2D" type="Sprite2D" parent="." groups=["enemy"]]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=854465937 groups=["enemy"]]
 position = Vector2(0, -15)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_x3i2j")
 
-[node name="Area2D" type="Area2D" parent="." groups=["enemy"]]
+[node name="Area2D" type="Area2D" parent="." unique_id=917556128 groups=["enemy"]]
 position = Vector2(0, -15)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=836713175]
 shape = SubResource("RectangleShape2D_c4avy")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1819477953]
 position = Vector2(0, -15.25)
 shape = SubResource("RectangleShape2D_aj2i8")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=1015618121]
 autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

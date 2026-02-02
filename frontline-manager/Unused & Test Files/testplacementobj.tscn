@@ -1,8 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://buocf7emsptgh"]
+[gd_scene format=3 uid="uid://buocf7emsptgh"]
 
 [ext_resource type="Texture2D" uid="uid://hmg8akffkiqo" path="res://icon.svg" id="1_50dxt"]
 [ext_resource type="Script" uid="uid://byalkvjkcqc3a" path="res://Unused & Test Files/testplacementobj.gd" id="2_xkqwy"]
 
-[node name="testplacementobj" type="Sprite2D"]
+[node name="testplacementobj" type="Sprite2D" unique_id=1845059492]
 texture = ExtResource("1_50dxt")
 script = ExtResource("2_xkqwy")

@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://dbxuovbjjxfnx"]
+[gd_scene format=3 uid="uid://dbxuovbjjxfnx"]
 
 [ext_resource type="Script" uid="uid://bw8ei32hmiq5l" path="res://Towers/Ammunition/ammo_icon.gd" id="1_y28wf"]
 
-[node name="AmmoIcon" type="Control"]
+[node name="AmmoIcon" type="Control" unique_id=769859647]
 custom_minimum_size = Vector2(6, 6)
 layout_mode = 3
 anchors_preset = 15
@@ -14,7 +14,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_y28wf")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1941989317]
 custom_minimum_size = Vector2(6, 6)
 layout_mode = 0
 offset_right = 6.0

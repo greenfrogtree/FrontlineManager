@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://de8v544acreyf"]
+[gd_scene format=3 uid="uid://de8v544acreyf"]
 
 [ext_resource type="Script" uid="uid://bcepmufigdyhg" path="res://Main/prototype.gd" id="1_3rvss"]
 [ext_resource type="PackedScene" uid="uid://b3ufs2njognn" path="res://Player/player.tscn" id="2_ko8s6"]
@@ -9,21 +9,21 @@
 [ext_resource type="PackedScene" uid="uid://0v0b6g434rns" path="res://Lanes/grid.tscn" id="8_ac86j"]
 [ext_resource type="Script" uid="uid://dx3kvj2f6pdfm" path="res://Custom Classes/lane_manager.gd" id="9_ko8s6"]
 
-[node name="Node2D" type="Node2D" node_paths=PackedStringArray("lanemang")]
+[node name="Node2D" type="Node2D" unique_id=1974407197 node_paths=PackedStringArray("lanemang")]
 y_sort_enabled = true
 script = ExtResource("1_3rvss")
 lanemang = NodePath("LaneManager")
 
-[node name="CharacterBody2D" parent="." instance=ExtResource("2_ko8s6")]
+[node name="CharacterBody2D" parent="." unique_id=1721701118 instance=ExtResource("2_ko8s6")]
 
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=357801446]
 
-[node name="Node2D" parent="." instance=ExtResource("3_2unny")]
+[node name="Node2D" parent="." unique_id=2065658043 instance=ExtResource("3_2unny")]
 position = Vector2(244, 133)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1058540083]
 
-[node name="UI" type="Control" parent="CanvasLayer"]
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=293713970]
 layout_mode = 3
 anchor_right = 1.0
 anchor_bottom = 0.998
@@ -33,7 +33,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 1
 
-[node name="InventoryDisplay" type="HBoxContainer" parent="CanvasLayer/UI"]
+[node name="InventoryDisplay" type="HBoxContainer" parent="CanvasLayer/UI" unique_id=1639248621]
 layout_direction = 2
 layout_mode = 1
 anchors_preset = 3
@@ -49,21 +49,21 @@ grow_horizontal = 0
 grow_vertical = 0
 script = ExtResource("4_0abnb")
 
-[node name="Node2D2" parent="." instance=ExtResource("3_2unny")]
+[node name="Node2D2" parent="." unique_id=270123266 instance=ExtResource("3_2unny")]
 position = Vector2(205, 163)
 item_info = ExtResource("5_j26eq")
 
-[node name="Node2D3" parent="." instance=ExtResource("3_2unny")]
+[node name="Node2D3" parent="." unique_id=707019713 instance=ExtResource("3_2unny")]
 position = Vector2(264, 198)
 
-[node name="Node2D4" parent="." instance=ExtResource("3_2unny")]
+[node name="Node2D4" parent="." unique_id=1718754096 instance=ExtResource("3_2unny")]
 position = Vector2(298, 160)
 item_info = ExtResource("5_j26eq")
 
-[node name="Boxer" parent="." instance=ExtResource("6_q8gw3")]
+[node name="Boxer" parent="." unique_id=1722682186 instance=ExtResource("6_q8gw3")]
 position = Vector2(88, 25)
 
-[node name="LaneGrid" parent="." instance=ExtResource("8_ac86j")]
+[node name="LaneGrid" parent="." unique_id=234599506 instance=ExtResource("8_ac86j")]
 offset_right = 477.0
 offset_bottom = 271.0
 columns = 9
@@ -71,11 +71,11 @@ width = 9
 cellWidth = 50
 cellHeight = 50
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=584224168]
 wait_time = 3.0
 autostart = true
 
-[node name="LaneManager" type="Node2D" parent="."]
+[node name="LaneManager" type="Node2D" parent="." unique_id=446085097]
 position = Vector2(240, 1)
 script = ExtResource("9_ko8s6")
 number_of_lanes = 3

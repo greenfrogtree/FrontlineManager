@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="item_resource" load_steps=3 format=3 uid="uid://beokrfg2oka00"]
+[gd_resource type="Resource" script_class="item_resource" format=3 uid="uid://beokrfg2oka00"]
 
 [ext_resource type="Script" uid="uid://c7a2h6ywodkid" path="res://Items/Resources/item_resource.gd" id="1_45kwj"]
 [ext_resource type="Texture2D" uid="uid://bal4ropfmn36o" path="res://Assets/Placeholders/Placeholder1616.png" id="2_45kwj"]

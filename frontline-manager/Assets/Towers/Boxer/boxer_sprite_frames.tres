@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=19 format=3 uid="uid://fl3ejbdps5oj"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://fl3ejbdps5oj"]
 
 [ext_resource type="Texture2D" uid="uid://0c6b7hfah5tx" path="res://Assets/Towers/Boxer/BoxerAttack.png" id="1_8riie"]
 [ext_resource type="Texture2D" uid="uid://waow71ymqucn" path="res://Assets/Towers/Boxer/BoxerIdle.png" id="2_3vx16"]
