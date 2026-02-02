@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dykd3xylhijki"
-path="res://.godot/imported/TennisBase.png-9d4ce3e75fb181be096a191e82239bf3.ctex"
+uid="uid://bxue7cvigy50l"
+path="res://.godot/imported/TennisTired.png-001e30bf907855152e7aaafe080e894a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Prototypes/TennisBase.png"
-dest_files=["res://.godot/imported/TennisBase.png-9d4ce3e75fb181be096a191e82239bf3.ctex"]
+source_file="res://Assets/Towers/Tennis/TennisTired.png"
+dest_files=["res://.godot/imported/TennisTired.png-001e30bf907855152e7aaafe080e894a.ctex"]
 
 [params]
 

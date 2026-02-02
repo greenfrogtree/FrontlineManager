@@ -1,0 +1,5 @@
+[gd_resource type="Curve" format=3 uid="uid://cpmmy12vec5dp"]
+
+[resource]
+_data = [Vector2(0, 0), 0.0, 3.7902632, 0, 0, Vector2(0.5738637, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.091977805, 0.0, 0, 0]
+point_count = 3

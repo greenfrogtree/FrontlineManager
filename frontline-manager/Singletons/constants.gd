@@ -2,7 +2,8 @@ extends Node
 enum Towers {
 	BASEBALL,
 	BOXING,
-	FOOTBALL
+	FOOTBALL,
+	TENNIS
 }
 
 enum Items {
@@ -10,7 +11,7 @@ enum Items {
 	STAMINA_UP,
 	REGEN,
 	AMMO_TENNIS,
-	AMMO_FOOTBALL_A,
+	AMMO_FOOTBALL,
 }
 
 enum Enemies {

@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://by5cr47y56030" path="res://Items/Item.tscn" id="3_2unny"]
 [ext_resource type="Script" uid="uid://sl8yj78oul4" path="res://Items/Inventory/inventory_display.gd" id="4_0abnb"]
 [ext_resource type="Resource" uid="uid://beokrfg2oka00" path="res://Items/Resources/energydrink.tres" id="5_j26eq"]
-[ext_resource type="PackedScene" uid="uid://d010xgexs212m" path="res://Towers/boxer.tscn" id="6_q8gw3"]
+[ext_resource type="PackedScene" uid="uid://d010xgexs212m" path="res://Towers/Boxer/boxer.tscn" id="6_q8gw3"]
 [ext_resource type="PackedScene" uid="uid://0v0b6g434rns" path="res://Lanes/grid.tscn" id="8_ac86j"]
 [ext_resource type="Script" uid="uid://dx3kvj2f6pdfm" path="res://Custom Classes/lane_manager.gd" id="9_ko8s6"]
 

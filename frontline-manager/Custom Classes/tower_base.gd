@@ -13,14 +13,19 @@ class_name TowerBase
 @export var rectplacement: Rect2
 
 
+@export var accepted_items: Array[Constants.Items] = [Constants.Items.HEALTH_UP, Constants.Items.STAMINA_UP, Constants.Items.REGEN]
+@export var ammunition: ammunition_resource
 #Node references
 @export var health_bar: ProgressBar
 @export var stamina_bar: ProgressBar
+@export var ammo_bar: GridContainer
 @export var sprite: AnimatedSprite2D
 @export var collision: CollisionShape2D
 @export var cooldown_timer: Timer
 @export var enemy_detection: Node2D
 @export var attack_component: Node2D
+var ammo_icon := load("uid://dbxuovbjjxfnx")
+var ammo_icons := []
 #@export var hurt_box: Area2D Currently unecessary? Not sure, we'll see if we need separate hurtbox besides base StaticBody
 #Add something here for animations
 var health: int:
@@ -31,11 +36,26 @@ var stamina: int:
 	set(new_value):
 		stamina = max(0, new_value)
 		stamina_bar.value = stamina
+var ammo: int:
+	set(new_value):
+		if new_value > ammo:
+			for i in range(new_value - ammo):
+				var new_icon = ammo_icon.instantiate()
+				new_icon.texture = ammunition.ui_icon
+				ammo_bar.add_child(new_icon)
+				ammo_icons.append(new_icon)
+		if new_value < ammo:
+			for i in range(ammo - new_value):
+				if i != null: ammo_icons.pop_back().queue_free()
+		ammo = new_value		
+			
+	
 var lane: int:
 	set(new_value):
 		if lane != null and lane != new_value:
 			push_error("Lane Assignment in error with Position-based Lanes")
 		lane = new_value
+		enemy_detection.lane = new_value
 var status_effects : Array = []
 enum StatusEffects {
 	REGEN
@@ -48,6 +68,7 @@ func _ready():
 	stamina = max_stamina
 	health_bar.max_value = max_health
 	health_bar.value = health
+	ammo = ammunition.starting_quanitity
 	cooldown_timer.wait_time = cooldown_length
 	cooldown_timer.start()
 	enemy_detection.enemy_detected.connect(enemy_detected)
@@ -60,12 +81,15 @@ func _ready():
 	lane = floor(global_position.y/Global.lane_width)
 	print("lane:" + str(lane))
 func damage(damage_info: AttackInfo):
+	sprite.play("hurt")
 	health -= damage_info.damage
 	health_bar.value = health
 	if health <= 0:
 		die()
 		
 func die():
+	sprite.play("death")
+	await sprite.animation_finished
 	queue_free()
 	#Placeholder, surely there's a better thing to do when they die
 func enemy_detected():
@@ -73,6 +97,10 @@ func enemy_detected():
 		attack()
 
 func attack():
+	if ammunition != null: #Check if it uses ammunition
+		if ammo <= 0: #Check if ammo
+			return
+		ammo -= 1
 	cooldown_done = false
 	var attack_info = TowerAttackInfo.new()
 	attack_info.damage_multiplier = damage_dropoff.sample(min(float(stamina)/float(max_stamina),1.0))
@@ -102,7 +130,8 @@ func _on_regen_tick_timeout() -> void:
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if sprite.animation == "attack":
-		sprite.play("idle")
+		if stamina >=50: sprite.play("idle")
+		else: sprite.play ("tired_idle")
 	pass # Replace with function body.
 
 
@@ -126,10 +155,14 @@ func click(player):
 		return
 	if Global.slot_inventory.size() < 1: return
 	var item_id = Global.slot_inventory[player.cur_slot].id
+	if !item_id in accepted_items: #Check if item is accepted
+		return
 	Global.slot_inventory.pop_at(player.cur_slot)
 	SignalBus.inventory_changed.emit()
 	if player.cur_slot > Global.slot_inventory.size():
 		player.cur_slot = Global.slot_inventory.size()-1
+	if item_id == ammunition.id:
+		ammo += 1
 	match item_id:
 		Constants.Items.HEALTH_UP:
 			health += 30
@@ -149,3 +182,4 @@ func _get_global_rect():
 
 func set_on_place():
 	modulate.a = 1.0
+	

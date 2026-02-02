@@ -1,79 +1,20 @@
-[gd_scene load_steps=18 format=3 uid="uid://d010xgexs212m"]
+[gd_scene load_steps=11 format=3 uid="uid://d010xgexs212m"]
 
 [ext_resource type="Script" uid="uid://dt400x0h0yhlp" path="res://Custom Classes/tower_base.gd" id="1_ve5wo"]
-[ext_resource type="Texture2D" uid="uid://0c6b7hfah5tx" path="res://Assets/Prototypes/BoxerAttack.png" id="2_gp4rd"]
-[ext_resource type="Texture2D" uid="uid://waow71ymqucn" path="res://Assets/Prototypes/BoxerIdle.png" id="3_tl2eo"]
-[ext_resource type="Script" uid="uid://cm5f3w07svn7" path="res://Towers/enemy_detection.gd" id="4_gp4rd"]
-[ext_resource type="Script" uid="uid://h6dh6vl808ea" path="res://Towers/punch_attack_component.gd" id="5_tl2eo"]
-
-[sub_resource type="Curve" id="Curve_gp4rd"]
-_data = [Vector2(0, 0), 0.0, 2.4808993, 0, 0, Vector2(0.6576087, 0.9550562), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="Curve" id="Curve_tl2eo"]
-_limits = [0.0, 10.0, 0.0, 1.0]
-_data = [Vector2(0, 10), 0.0, -32.9588, 0, 0, Vector2(0.52272725, 1.2359552), 0.0, 0.0, 0, 0, Vector2(0.98295444, 1.0112362), -0.44943815, 0.0, 0, 0]
-point_count = 3
+[ext_resource type="Curve" uid="uid://befiofhuuqvsa" path="res://Towers/Boxer/boxer_damage_dropoff.tres" id="2_3qi03"]
+[ext_resource type="Curve" uid="uid://c60gw88ndq21v" path="res://Towers/Boxer/boxer_cooldown_dropoff.tres" id="3_umskp"]
+[ext_resource type="SpriteFrames" uid="uid://fl3ejbdps5oj" path="res://Assets/Towers/Boxer/boxer_sprite_frames.tres" id="4_1ia4g"]
+[ext_resource type="Script" uid="uid://cm5f3w07svn7" path="res://Towers/Scripts/enemy_detection.gd" id="4_gp4rd"]
+[ext_resource type="Script" uid="uid://h6dh6vl808ea" path="res://Towers/Scripts/punch_attack_component.gd" id="5_tl2eo"]
+[ext_resource type="Curve" uid="uid://cpmmy12vec5dp" path="res://Towers/Boxer/boxer_knockback_dropoff.tres" id="8_uiuor"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ve5wo"]
 radius = 9.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_a1vi5"]
-atlas = ExtResource("2_gp4rd")
-region = Rect2(0, 0, 90, 90)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jw1c5"]
-atlas = ExtResource("2_gp4rd")
-region = Rect2(90, 0, 90, 90)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x5hwo"]
-atlas = ExtResource("2_gp4rd")
-region = Rect2(0, 90, 90, 90)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6xfii"]
-atlas = ExtResource("3_tl2eo")
-region = Rect2(0, 0, 90, 90)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qmn3b"]
-atlas = ExtResource("3_tl2eo")
-region = Rect2(90, 0, 90, 90)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_4hjka"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a1vi5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jw1c5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x5hwo")
-}],
-"loop": false,
-"name": &"attack",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6xfii")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qmn3b")
-}],
-"loop": true,
-"name": &"idle",
-"speed": 5.0
-}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ve5wo"]
 size = Vector2(56, 33.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tl2eo"]
-
-[sub_resource type="Curve" id="Curve_yyxr5"]
-_data = [Vector2(0, 0), 0.0, 3.7902632, 0, 0, Vector2(0.5738637, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.091977805, 0.0, 0, 0]
-point_count = 3
 
 [node name="Boxer" type="StaticBody2D" node_paths=PackedStringArray("health_bar", "stamina_bar", "sprite", "collision", "cooldown_timer", "enemy_detection", "attack_component", "regen_timer", "regen_tick_timer")]
 input_pickable = true
@@ -82,8 +23,8 @@ max_health = 40
 max_stamina = 100
 cooldown_length = 1
 stamina_per_attack = 3
-damage_dropoff = SubResource("Curve_gp4rd")
-cooldown_dropoff = SubResource("Curve_tl2eo")
+damage_dropoff = ExtResource("2_3qi03")
+cooldown_dropoff = ExtResource("3_umskp")
 tower_type = 1
 health_bar = NodePath("HealthBar")
 stamina_bar = NodePath("StaminaBar")
@@ -103,10 +44,8 @@ shape = SubResource("CircleShape2D_ve5wo")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(-3, -36)
-sprite_frames = SubResource("SpriteFrames_4hjka")
-animation = &"attack"
-frame = 2
-frame_progress = 1.0
+sprite_frames = ExtResource("4_1ia4g")
+animation = &"tired_idle"
 
 [node name="HealthBar" type="ProgressBar" parent="."]
 offset_left = -50.0
@@ -146,7 +85,7 @@ max_results = 1
 script = ExtResource("5_tl2eo")
 attack_length = 0.4
 base_damage = 30
-knockback_falloff = SubResource("Curve_yyxr5")
+knockback_falloff = ExtResource("8_uiuor")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]
