@@ -14,6 +14,7 @@ var objectCells
 var hover_update_timer = 0.0
 var hover_update_interval = 0.016
 var grid_size: Vector2
+var tower_place_index = 0
 
 #var enemyscene = preload("uid://cjbqiowrhfg10")
 #
@@ -40,24 +41,32 @@ func _process(delta: float) -> void:
 		_update_hover_effects()
 
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Select") and not object:
-		tower_placement(preload("res://icon.svg"))
+		tower_placement()
 	if Input.is_action_just_pressed("Select") and isValid:
-		_place_placement(objectCells, objectpos)
-	
+		_place_placement(objectpos)
+	if object and Input.is_action_just_pressed("prev"):
+		change_tower(-1)
+	if object and Input.is_action_just_pressed("next"):
+		change_tower(1)
 	
 	print(isValid)
 
 
-func tower_placement(preview: Texture2D):
+func tower_placement():
+	if len(Global.towers_unplaced) == 0: return
+	tower_place_index = 0
 	var newobj = preload("res://tower_preview.tscn")
 	var instobj = newobj.instantiate()
-	instobj.texture = preview
+	instobj.update_tower(Global.towers_unplaced[tower_place_index])
 	add_child(instobj)
 	instobj.global_position = get_global_mouse_position()
 	object = instobj
-	
+
+func change_tower(change):
+	tower_place_index = (tower_place_index + change) % len(Global.towers_unplaced)
+	object.update_tower(Global.towers_unplaced[tower_place_index])
 
 func _get_target_cell(targetPos):
 	for child:Control in lane_grid.get_children():
@@ -78,10 +87,10 @@ func _get_object_cells() -> Array:
 			
 	return cells
 
-func _check_and_highlight_cells(objectCells: Array):
-	var isValid = true
-	var objectCellCount = (object.rect.size.x/grid_size.x) * (object.rect.size.y/grid_size.y)
+func _check_and_highlight_cells():
+	isValid = true
 	
+	var objectCellCount = (object.rect.size.x/grid_size.x) * (object.rect.size.y/grid_size.y)
 	if objectCellCount != objectCells.size():
 		isValid = false
 	for cell in objectCells:
@@ -93,7 +102,9 @@ func _check_and_highlight_cells(objectCells: Array):
 			print(isValid)
 	return isValid
 
-func _place_placement(objectCells, objectposreal):
+func _place_placement(objectposreal):
+	Global.towers_unplaced.erase(object.tower)
+	
 	object.set_on_place(objectposreal)
 	object = null
 	isValid = null
@@ -117,4 +128,4 @@ func _update_hover_effects() -> void:
 		object.global_position = objectpos
 		_reset_highlight()
 		objectCells = _get_object_cells()
-		isValid = _check_and_highlight_cells(objectCells)
+		isValid = _check_and_highlight_cells()

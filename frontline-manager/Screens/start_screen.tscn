@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cgmhf7k6jo26i"]
+
+[ext_resource type="Script" uid="uid://b2xf6876slxpm" path="res://Screens/start_screen.gd" id="1_vy6uu"]
+
+[node name="Management" type="Control" unique_id=1002308785]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vy6uu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=268640057]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(5.053729e-07, 0.2999808, 0.3004696, 1)
+
+[node name="Button" type="Button" parent="." unique_id=285477581]
+layout_mode = 0
+offset_left = 197.0
+offset_top = 189.0
+offset_right = 293.0
+offset_bottom = 220.0
+text = "Start Game"
+
+[node name="Label" type="Label" parent="." unique_id=1595836778]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 80.0
+offset_right = 310.0
+offset_bottom = 103.0
+text = "Super cool game"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

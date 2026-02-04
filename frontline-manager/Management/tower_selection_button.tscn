@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dri620k7wqbmn"]
+
+[ext_resource type="Texture2D" uid="uid://d5k7d4wwhxrf" path="res://Assets/Towers/Boxer/BoxingBase.png" id="1_h2821"]
+[ext_resource type="Script" uid="uid://b5dlovd1jasvw" path="res://Management/tower_selection_button.gd" id="2_ru2b1"]
+
+[node name="Button" type="Button" unique_id=1002191417]
+toggle_mode = true
+icon = ExtResource("1_h2821")
+autowrap_trim_flags = 0
+script = ExtResource("2_ru2b1")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

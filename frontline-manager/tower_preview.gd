@@ -1,14 +1,17 @@
 extends Sprite2D
 @export var rect: Rect2
+var tower
+
+func update_tower(new_tower):
+	tower = new_tower
+	texture = tower.stats.base_image
 
 func get_global_rect():
 	return Rect2(global_position - rect.size/2, rect.size)
 
 func set_on_place(objectpos):
-	var test = preload("uid://d010xgexs212m")
-	var newtest = test.instantiate()
 	#replace with something later ^^^
-	get_tree().root.add_child(newtest)
-	newtest.position = Vector2(objectpos.x, objectpos.y + 15)
+	get_tree().current_scene.add_child(tower)
+	tower.position = Vector2(objectpos.x, objectpos.y + 15)
 	print("Okay")
 	modulate.a = 0.0

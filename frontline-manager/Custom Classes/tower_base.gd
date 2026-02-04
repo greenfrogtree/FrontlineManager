@@ -63,6 +63,9 @@ enum StatusEffects {
 @export var regen_timer: Timer
 @export var regen_tick_timer: Timer
 var cooldown_done := false
+
+var stats
+
 func _ready():
 	health = max_health
 	stamina = max_stamina
@@ -72,8 +75,8 @@ func _ready():
 	cooldown_timer.wait_time = cooldown_length
 	cooldown_timer.start()
 	enemy_detection.enemy_detected.connect(enemy_detected)
-	sprite.animation_finished.connect(_on_animated_sprite_2d_animation_finished)
-	cooldown_timer.timeout.connect(_on_cooldown_timeout)
+	#sprite.animation_finished.connect(_on_animated_sprite_2d_animation_finished)
+	#cooldown_timer.timeout.connect(_on_cooldown_timeout)
 	regen_timer.timeout.connect(_on_regen_timeout)
 	regen_tick_timer.timeout.connect(_on_regen_tick_timeout)
 	self.mouse_entered.connect(_mouse_entered)
@@ -161,7 +164,7 @@ func click(player):
 	SignalBus.inventory_changed.emit()
 	if player.cur_slot > Global.slot_inventory.size():
 		player.cur_slot = Global.slot_inventory.size()-1
-	if item_id == ammunition.id:
+	if ammunition and item_id == ammunition.id:
 		ammo += 1
 	match item_id:
 		Constants.Items.HEALTH_UP:
@@ -182,4 +185,24 @@ func _get_global_rect():
 
 func set_on_place():
 	modulate.a = 1.0
+
+
+func init_stats(base_stats, adj = Vector2(1, 0)):
+	stats = base_stats.duplicate()
+	stats.max_health *= randomize_stat(adj)
+	stats.cooldown_length /= randomize_stat(adj)
+	stats.stamina_per_attack /= randomize_stat(adj)
+	stats.base_damage *= randomize_stat(adj)
+	stats.base_range *= randomize_stat(adj)
+	set_stats()
+	
+func set_stats():
+	max_health = stats.max_health
+	cooldown_length = stats.cooldown_length
+	stamina_per_attack = stats.stamina_per_attack
+	attack_component.base_damage = stats.base_damage
+	enemy_detection.get_child(0).shape.size.x = stats.base_range
+
+func randomize_stat(adj):
+	return randf_range(adj.x - adj.y, adj.x + adj.y)
 	

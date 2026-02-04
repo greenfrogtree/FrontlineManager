@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="tower_stats" format=3 uid="uid://cmhyju0g8medp"]
+
+[ext_resource type="Texture2D" uid="uid://d5k7d4wwhxrf" path="res://Assets/Towers/Boxer/BoxingBase.png" id="1_50y5t"]
+[ext_resource type="Script" uid="uid://ctvvum2ymydmf" path="res://Towers/Stats/tower_stats_resource.gd" id="1_umlfn"]
+
+[resource]
+script = ExtResource("1_umlfn")
+base_image = ExtResource("1_50y5t")
+max_health = 100.0
+base_damage = 25.0
+cooldown_length = 1.0
+base_range = 60.0
+stamina_per_attack = 3.0
+metadata/_custom_type_script = "uid://ctvvum2ymydmf"

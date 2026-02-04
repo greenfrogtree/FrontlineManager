@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://dbv451atordlq"]
+
+[ext_resource type="Script" uid="uid://ckg81mpdlj0ut" path="res://Management/management.gd" id="1_qsy2x"]
+[ext_resource type="Texture2D" uid="uid://dykd3xylhijki" path="res://Assets/Towers/Tennis/TennisBase.png" id="2_operg"]
+
+[node name="Management" type="Control" unique_id=1002308785]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qsy2x")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=268640057]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(5.053729e-07, 0.2999808, 0.3004696, 1)
+
+[node name="Start" type="Button" parent="." unique_id=285477581]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 10.0
+offset_right = 467.0
+offset_bottom = 41.0
+disabled = true
+text = "Ready"
+
+[node name="UI" type="HBoxContainer" parent="." unique_id=884124488]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 55.0
+offset_right = 474.0
+offset_bottom = 253.0
+
+[node name="StatDisplay" type="VBoxContainer" parent="UI" unique_id=1131148372]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="StatPic" type="TextureRect" parent="UI/StatDisplay" unique_id=674516983]
+layout_mode = 2
+texture = ExtResource("2_operg")
+stretch_mode = 5
+
+[node name="HP" type="Label" parent="UI/StatDisplay" unique_id=903025181]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "HP"
+horizontal_alignment = 1
+
+[node name="DMG" type="Label" parent="UI/StatDisplay" unique_id=151807109]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "DMG"
+horizontal_alignment = 1
+
+[node name="CD" type="Label" parent="UI/StatDisplay" unique_id=694002467]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "CD"
+horizontal_alignment = 1
+
+[node name="RNG" type="Label" parent="UI/StatDisplay" unique_id=389736296]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "RNG"
+horizontal_alignment = 1
+
+[node name="STA" type="Label" parent="UI/StatDisplay" unique_id=1915133279]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "STA"
+horizontal_alignment = 1
+
+[node name="scrol" type="ScrollContainer" parent="UI" unique_id=2006985621]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="towers" type="VBoxContainer" parent="UI/scrol" unique_id=1390905306]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/scrol/towers" unique_id=1889623737]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="." unique_id=1595836778]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 12.0
+offset_right = 276.0
+offset_bottom = 35.0
+text = "Management "
+
+[connection signal="pressed" from="Start" to="." method="_on_start_button_pressed"]
