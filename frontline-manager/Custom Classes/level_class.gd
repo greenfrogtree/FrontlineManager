@@ -4,7 +4,6 @@ class_name LevelClass
 @export var player: CharacterBody2D
 @export var lane_manager: LaneManager
 @export var lane_grid: grid
-
 #region grid
 var isValid = false
 var object
@@ -35,6 +34,9 @@ func start_waves():
 
 func _ready():
 	grid_size = Vector2(lane_grid.cellWidth, lane_grid.cellHeight)
+	
+	#not sure if this is it
+	Global.lane_width = lane_grid.width
 	start_waves()
 
 func _process(delta: float) -> void:
@@ -110,7 +112,6 @@ func _check_and_highlight_cells():
 
 func _place_placement(objectposreal):
 	Global.towers_unplaced.erase(object.tower)
-	
 	object.set_on_place(objectposreal)
 	object = null
 	isValid = null
