@@ -25,12 +25,15 @@ func attack(info: TowerAttackInfo):
 	if get_collider() != null and get_collider().lane == info.lane and get_collider().has_method("damage") and get_collider().is_in_group("enemy"): 
 		print("attacking")
 		var new_projectile = projectile.instantiate()
-		if release_point != null: new_projectile.global_position = release_point.global_position
+		#print("daba", release_point != null, release_point.global_position)
+		#if release_point != null: new_projectile.global_position = release_point.global_position
 		add_child(new_projectile)
-		new_projectile.lane = info.lane # IT WAS THIS THE WHOLE TIME
+		new_projectile.lane = info.lane
 		new_projectile.damage_argument = damage_argument
 		if drop_distance != 0: 
 			new_projectile.arc_drop_launch(get_collider().global_position.x-global_position.x, drop_distance, max_height, get_collider().velocity.x)
 		else: new_projectile.arc_launch(get_collider().global_position.x-global_position.x, max_height, get_collider().velocity.x)
+	else:
+		print("dama info: " + str(get_collider() != null) + str(get_collider().lane) + str(info.lane))
 
 	attack_complete.emit()
