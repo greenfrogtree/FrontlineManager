@@ -62,7 +62,7 @@ shape = SubResource("CircleShape2D_o2rlv")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=844978361]
 position = Vector2(-3, -36)
 sprite_frames = ExtResource("2_78x5o")
-animation = &"hurt"
+animation = &"tired_idle"
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1490932895]
 offset_left = -50.0
@@ -116,7 +116,7 @@ release_point = NodePath("Release Point")
 metadata/_edit_group_ = true
 
 [node name="Release Point" type="Node2D" parent="ProjectileAttackComponent" unique_id=1242999080]
-position = Vector2(8, -20)
+position = Vector2(-3, -60)
 
 [node name="Projectile Kill Plane" type="Area2D" parent="." unique_id=747189601 node_paths=PackedStringArray("tower")]
 script = ExtResource("6_15tym")

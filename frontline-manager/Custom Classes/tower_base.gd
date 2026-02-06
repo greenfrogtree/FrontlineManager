@@ -82,7 +82,7 @@ func _ready():
 	self.mouse_entered.connect(_mouse_entered)
 	self.mouse_exited.connect(_mouse_exited)
 	# TESTIN
-	if ammunition: ammo = 100
+#	if ammunition: ammo = 100
 
 func damage(damage_info: AttackInfo):
 	sprite.play("hurt")
@@ -138,7 +138,7 @@ func _on_regen_tick_timeout() -> void:
 		regen_tick_timer.start()
 
 func _on_animated_sprite_2d_animation_finished() -> void:
-	if sprite.animation == "attack":
+	if sprite.animation == "attack" or sprite.animation == "hurt":
 		if stamina >=50: sprite.play("idle")
 		else: sprite.play ("tired_idle")
 	pass # Replace with function body.

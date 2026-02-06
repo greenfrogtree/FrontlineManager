@@ -34,7 +34,7 @@ size = Vector2(397, 33.75)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hwvhx"]
 size = Vector2(610.5, 11)
 
-[node name="TennisPlayer" type="StaticBody2D" unique_id=1523645643 node_paths=PackedStringArray("health_bar", "stamina_bar", "sprite", "collision", "cooldown_timer", "enemy_detection", "attack_component", "regen_timer", "regen_tick_timer")]
+[node name="TennisPlayer" type="StaticBody2D" unique_id=1523645643 node_paths=PackedStringArray("health_bar", "stamina_bar", "ammo_bar", "sprite", "collision", "cooldown_timer", "enemy_detection", "attack_component", "regen_timer", "regen_tick_timer")]
 script = ExtResource("1_hhplu")
 max_health = 100
 max_stamina = 100
@@ -47,6 +47,7 @@ accepted_items = Array[int]([0, 1, 2, 3])
 ammunition = SubResource("Resource_fir0r")
 health_bar = NodePath("HealthBar")
 stamina_bar = NodePath("StaminaBar")
+ammo_bar = NodePath("AmmoBar")
 sprite = NodePath("AnimatedSprite2D")
 collision = NodePath("CollisionShape2D")
 cooldown_timer = NodePath("Cooldown")
@@ -81,6 +82,13 @@ offset_right = 64.0
 offset_bottom = 20.0
 mouse_filter = 1
 show_percentage = false
+
+[node name="AmmoBar" type="GridContainer" parent="." unique_id=1437694780]
+offset_left = -47.0
+offset_top = 21.0
+offset_right = 60.0
+offset_bottom = 40.0
+columns = 20
 
 [node name="Cooldown" type="Timer" parent="." unique_id=1961211286]
 

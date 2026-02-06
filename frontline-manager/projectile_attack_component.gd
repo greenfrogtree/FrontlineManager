@@ -22,7 +22,7 @@ func attack(info: TowerAttackInfo):
 	damage_argument.damage = base_damage * info.damage_multiplier
 	if knockback_falloff: damage_argument.knockback = base_knockback * knockback_falloff.sample(info.stamina_percent)
 #	print(get_collider(0), get_collision_count(), is_colliding(), get_collider(0).lane)
-	if get_collider() != null and get_collider().lane == info.lane and get_collider().has_method("damage"): 
+	if get_collider() != null and get_collider().lane == info.lane and get_collider().has_method("damage") and get_collider().is_in_group("enemy"): 
 		print("attacking")
 		var new_projectile = projectile.instantiate()
 		if release_point != null: new_projectile.global_position = release_point.global_position
