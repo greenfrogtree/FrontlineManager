@@ -107,6 +107,7 @@ shape = SubResource("RectangleShape2D_u3wxn")
 [node name="ProjectileAttackComponent" type="RayCast2D" parent="." unique_id=1381466947 node_paths=PackedStringArray("tower_base")]
 position = Vector2(0, -12)
 target_position = Vector2(386, -7)
+collision_mask = 2
 script = ExtResource("5_41esv")
 attack_distance = 250.0
 max_height = 20.0

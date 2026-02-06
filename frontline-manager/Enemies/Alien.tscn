@@ -11,6 +11,7 @@ size = Vector2(32, 32)
 size = Vector2(20, 31.5)
 
 [node name="enemy" type="CharacterBody2D" unique_id=787598711 groups=["enemy"]]
+collision_layer = 3
 script = ExtResource("1_j2bhm")
 manual_resource = ExtResource("2_j2bhm")
 
