@@ -1,4 +1,5 @@
 @tool
+class_name grid
 extends GridContainer
 
 @export var width := 5:
@@ -41,6 +42,9 @@ const GRID_CELL = preload("res://Lanes/panel_container.tscn")
 
 func _ready() -> void:
 	_create_grid()
+	Global.lane_width = width
+	
+	
 
 
 func _create_grid():

@@ -102,6 +102,8 @@ func _check_and_highlight_cells():
 			print(isValid)
 	return isValid
 
+
+#checks tower placement
 func _place_placement(objectposreal):
 	Global.towers_unplaced.erase(object.tower)
 	
@@ -116,7 +118,7 @@ func _place_placement(objectposreal):
 	_reset_highlight()
 	
 
-
+#checks if any cells are taken or not
 func _update_hover_effects() -> void:
 	if not object: return
 	var mouse_position = get_global_mouse_position()
