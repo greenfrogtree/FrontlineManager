@@ -11,12 +11,41 @@
 
 [sub_resource type="Resource" id="Resource_jf6cx"]
 script = ExtResource("3_jf6cx")
+end_delay = 2
+lane = 1
+id = 1
+metadata/_custom_type_script = "uid://bk32s7en60knk"
+
+[sub_resource type="Resource" id="Resource_uh4ao"]
+script = ExtResource("3_jf6cx")
+end_delay = 2
+id = 1
+metadata/_custom_type_script = "uid://bk32s7en60knk"
+
+[sub_resource type="Resource" id="Resource_f48sq"]
+script = ExtResource("3_jf6cx")
+end_delay = 2
+lane = 2
+id = 1
+metadata/_custom_type_script = "uid://bk32s7en60knk"
+
+[sub_resource type="Resource" id="Resource_4faj4"]
+script = ExtResource("3_jf6cx")
+end_delay = 2
+lane = 3
+id = 1
+metadata/_custom_type_script = "uid://bk32s7en60knk"
+
+[sub_resource type="Resource" id="Resource_83lwt"]
+script = ExtResource("3_jf6cx")
+end_delay = 2
+lane = 4
 id = 1
 metadata/_custom_type_script = "uid://bk32s7en60knk"
 
 [sub_resource type="Resource" id="Resource_w8q7j"]
 script = ExtResource("4_uggpu")
-enemies = Array[ExtResource("3_jf6cx")]([SubResource("Resource_jf6cx")])
+enemies = Array[ExtResource("3_jf6cx")]([SubResource("Resource_jf6cx"), SubResource("Resource_uh4ao"), SubResource("Resource_f48sq"), SubResource("Resource_4faj4"), SubResource("Resource_83lwt")])
 metadata/_custom_type_script = "uid://skpnk5113shl"
 
 [sub_resource type="Resource" id="Resource_8dhk6"]
@@ -71,9 +100,8 @@ autostart = true
 [node name="LaneManager" type="Node2D" parent="." unique_id=1111979378]
 position = Vector2(475, 1)
 script = ExtResource("11_85qn2")
-number_of_lanes = 3
-lane_seperation = 40
-spawn_offset = 20
+number_of_lanes = 5
+lane_seperation = 55
 metadata/_custom_type_script = "uid://dx3kvj2f6pdfm"
 
 [node name="LaneGrid" parent="." unique_id=378323255 instance=ExtResource("10_gtl2i")]
