@@ -9,6 +9,6 @@ base_image = ExtResource("1_62o80")
 max_health = 20.0
 base_damage = 25.0
 cooldown_length = 1.0
-base_range = 600.0
+base_range = 400.0
 stamina_per_attack = 2.0
 metadata/_custom_type_script = "uid://ctvvum2ymydmf"

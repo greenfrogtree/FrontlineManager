@@ -13,5 +13,6 @@ func set_on_place(objectpos):
 	#replace with something later ^^^
 	get_tree().current_scene.add_child(tower)
 	tower.position = Vector2(objectpos.x, objectpos.y + 15)
-	print("Okay")
+	tower.lane = floor(objectpos.y) / 50
+	print("lane " + str(tower.lane))
 	modulate.a = 0.0

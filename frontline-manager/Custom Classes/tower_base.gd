@@ -62,7 +62,7 @@ enum StatusEffects {
 }
 @export var regen_timer: Timer
 @export var regen_tick_timer: Timer
-var cooldown_done := false
+var cooldown_done := true
 
 var stats
 
@@ -81,8 +81,9 @@ func _ready():
 	regen_tick_timer.timeout.connect(_on_regen_tick_timeout)
 	self.mouse_entered.connect(_mouse_entered)
 	self.mouse_exited.connect(_mouse_exited)
-	lane = floor(global_position.y/Global.lane_width)
-	print("lane:" + str(lane))
+	# TESTIN
+	if ammunition: ammo = 100
+
 func damage(damage_info: AttackInfo):
 	sprite.play("hurt")
 	health -= damage_info.damage
@@ -96,14 +97,18 @@ func die():
 	queue_free()
 	#Placeholder, surely there's a better thing to do when they die
 func enemy_detected():
+	if ammunition: print("DETECTED")
+	print(str(cooldown_length) + " b " + str(cooldown_timer.wait_time))
 	if cooldown_done:
 		attack()
 
 func attack():
+	if ammunition: print("ATTACKING")
 	if ammunition != null: #Check if it uses ammunition
 		if ammo <= 0: #Check if ammo
 			return
 		ammo -= 1
+	if ammunition: print("STILL ATTACKING")
 	cooldown_done = false
 	var attack_info = TowerAttackInfo.new()
 	attack_info.damage_multiplier = damage_dropoff.sample(min(float(stamina)/float(max_stamina),1.0))
@@ -118,6 +123,7 @@ func attack():
 
 
 func _on_cooldown_timeout() -> void:
+	if ammunition: print("COOLDOWN DONE")
 	if enemy_detection.enemy_count >= 1:
 		attack()
 	else:

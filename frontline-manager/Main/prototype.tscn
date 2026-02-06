@@ -7,7 +7,35 @@
 [ext_resource type="Resource" uid="uid://beokrfg2oka00" path="res://Items/Resources/energydrink.tres" id="5_j26eq"]
 [ext_resource type="PackedScene" uid="uid://d010xgexs212m" path="res://Towers/Boxer/boxer.tscn" id="6_q8gw3"]
 [ext_resource type="PackedScene" uid="uid://0v0b6g434rns" path="res://Lanes/grid.tscn" id="8_ac86j"]
+[ext_resource type="Script" uid="uid://bljmensxchkwn" path="res://Custom Classes/level_class.gd" id="9_j26eq"]
 [ext_resource type="Script" uid="uid://dx3kvj2f6pdfm" path="res://Custom Classes/lane_manager.gd" id="9_ko8s6"]
+[ext_resource type="Script" uid="uid://c1if6kcxuwobk" path="res://Waves/Custom Resources/event_resource.gd" id="10_q8gw3"]
+[ext_resource type="Script" uid="uid://bk32s7en60knk" path="res://Waves/Custom Resources/enemy_spawn_resource.gd" id="11_bjx1q"]
+[ext_resource type="Script" uid="uid://skpnk5113shl" path="res://Waves/Custom Resources/wave_resource.gd" id="12_ac86j"]
+
+[sub_resource type="Resource" id="Resource_n25n8"]
+script = ExtResource("11_bjx1q")
+end_delay = 2
+lane = 1
+id = 1
+metadata/_custom_type_script = "uid://bk32s7en60knk"
+
+[sub_resource type="Resource" id="Resource_6c1nh"]
+script = ExtResource("11_bjx1q")
+id = 1
+metadata/_custom_type_script = "uid://bk32s7en60knk"
+
+[sub_resource type="Resource" id="Resource_5o1ut"]
+script = ExtResource("12_ac86j")
+enemies = Array[ExtResource("11_bjx1q")]([SubResource("Resource_n25n8"), SubResource("Resource_6c1nh")])
+end_delay = 5
+metadata/_custom_type_script = "uid://skpnk5113shl"
+
+[sub_resource type="Resource" id="Resource_u4m8c"]
+script = ExtResource("10_q8gw3")
+end_delay = 10.0
+wave = SubResource("Resource_5o1ut")
+metadata/_custom_type_script = "uid://c1if6kcxuwobk"
 
 [node name="Node2D" type="Node2D" unique_id=1974407197 node_paths=PackedStringArray("lanemang")]
 y_sort_enabled = true
@@ -64,8 +92,10 @@ item_info = ExtResource("5_j26eq")
 position = Vector2(88, 25)
 
 [node name="LaneGrid" parent="." unique_id=234599506 instance=ExtResource("8_ac86j")]
-offset_right = 477.0
-offset_bottom = 271.0
+offset_left = 2.0
+offset_top = -12.0
+offset_right = 492.0
+offset_bottom = 259.0
 columns = 9
 width = 9
 cellWidth = 50
@@ -76,12 +106,19 @@ wait_time = 3.0
 autostart = true
 
 [node name="LaneManager" type="Node2D" parent="." unique_id=446085097]
-position = Vector2(240, 1)
+position = Vector2(491, 1)
 script = ExtResource("9_ko8s6")
-number_of_lanes = 3
-lane_seperation = 40
+number_of_lanes = 5
+lane_seperation = 58
 spawn_offset = 20
 metadata/_custom_type_script = "uid://dx3kvj2f6pdfm"
+
+[node name="LevelClass" type="Node2D" parent="." unique_id=974349528 node_paths=PackedStringArray("player", "lane_manager")]
+script = ExtResource("9_j26eq")
+events = Array[ExtResource("10_q8gw3")]([SubResource("Resource_u4m8c")])
+player = NodePath("../CharacterBody2D")
+lane_manager = NodePath("../LaneManager")
+metadata/_custom_type_script = "uid://bljmensxchkwn"
 
 [connection signal="gui_input" from="LaneGrid" to="." method="_on_lane_grid_gui_input"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
