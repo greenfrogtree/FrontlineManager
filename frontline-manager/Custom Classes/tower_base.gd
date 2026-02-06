@@ -76,7 +76,7 @@ func _ready():
 	cooldown_timer.start()
 	enemy_detection.enemy_detected.connect(enemy_detected)
 	#sprite.animation_finished.connect(_on_animated_sprite_2d_animation_finished)
-	#cooldown_timer.timeout.connect(_on_cooldown_timeout)
+	cooldown_timer.timeout.connect(_on_cooldown_timeout)
 	regen_timer.timeout.connect(_on_regen_timeout)
 	regen_tick_timer.timeout.connect(_on_regen_tick_timeout)
 	self.mouse_entered.connect(_mouse_entered)
@@ -97,7 +97,7 @@ func die():
 	queue_free()
 	#Placeholder, surely there's a better thing to do when they die
 func enemy_detected():
-	if ammunition: print("DETECTED")
+	print("DETECTED")
 	print(str(cooldown_length) + " b " + str(cooldown_timer.wait_time))
 	if cooldown_done:
 		attack()
@@ -123,7 +123,7 @@ func attack():
 
 
 func _on_cooldown_timeout() -> void:
-	if ammunition: print("COOLDOWN DONE")
+	print("COOLDOWN DONE")
 	if enemy_detection.enemy_count >= 1:
 		attack()
 	else:
