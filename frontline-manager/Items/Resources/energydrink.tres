@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="item_resource" format=3 uid="uid://beokrfg2oka00"]
 
 [ext_resource type="Script" uid="uid://c7a2h6ywodkid" path="res://Items/Resources/item_resource.gd" id="1_45kwj"]
-[ext_resource type="Texture2D" uid="uid://bal4ropfmn36o" path="res://Assets/Placeholders/Placeholder1616.png" id="2_45kwj"]
+[ext_resource type="Texture2D" uid="uid://dgwfexq31uaa4" path="res://Assets/Items/EnergyDrink.png" id="2_a7l51"]
 
 [resource]
 script = ExtResource("1_45kwj")
 name = "Energy Drink"
 id = 1
-sprite = ExtResource("2_45kwj")
+sprite = ExtResource("2_a7l51")
 description = "Energy drinks keep players amped up."
 metadata/_custom_type_script = "uid://c7a2h6ywodkid"

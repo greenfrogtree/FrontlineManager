@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="item_resource" format=3 uid="uid://dnkh0f6n3b30y"]
+
+[ext_resource type="Script" uid="uid://c7a2h6ywodkid" path="res://Items/Resources/item_resource.gd" id="1_0htep"]
+[ext_resource type="Texture2D" uid="uid://bfy4d0c6gnqwy" path="res://Assets/Towers/Football/FootBall.png" id="2_n1qv6"]
+
+[resource]
+script = ExtResource("1_0htep")
+name = "Football Ammo"
+id = 4
+sprite = ExtResource("2_n1qv6")
+description = "Your Towers Need Em'"
+metadata/_custom_type_script = "uid://c7a2h6ywodkid"
