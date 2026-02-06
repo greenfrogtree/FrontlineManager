@@ -26,14 +26,14 @@ func attack(info: TowerAttackInfo):
 		print("attacking")
 		var new_projectile = projectile.instantiate()
 		#print("daba", release_point != null, release_point.global_position)
-		#if release_point != null: new_projectile.global_position = release_point.global_position
 		add_child(new_projectile)
+		if release_point != null: new_projectile.global_position = release_point.global_position
 		new_projectile.lane = info.lane
 		new_projectile.damage_argument = damage_argument
 		if drop_distance != 0: 
 			new_projectile.arc_drop_launch(get_collider().global_position.x-global_position.x, drop_distance, max_height, get_collider().velocity.x)
 		else: new_projectile.arc_launch(get_collider().global_position.x-global_position.x, max_height, get_collider().velocity.x)
-	else:
-		print("dama info: " + str(get_collider() != null) + str(get_collider().lane) + str(info.lane))
+#	else:
+#		print("dama info: " + str(get_collider() != null) + str(get_collider().lane) + str(info.lane))
 
 	attack_complete.emit()

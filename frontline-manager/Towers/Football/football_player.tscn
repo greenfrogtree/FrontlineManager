@@ -102,8 +102,8 @@ position = Vector2(124, -17.25)
 shape = SubResource("RectangleShape2D_u3wxn")
 
 [node name="ProjectileAttackComponent" type="RayCast2D" parent="." unique_id=935811185 node_paths=PackedStringArray("tower_base", "release_point")]
-position = Vector2(7, -9)
-target_position = Vector2(259, 1)
+position = Vector2(1, -17)
+target_position = Vector2(258, 0)
 script = ExtResource("4_ghd7w")
 attack_distance = 250.0
 max_height = 20.0
@@ -113,10 +113,11 @@ base_damage = 50
 tower_base = NodePath("..")
 projectile = ExtResource("5_78x5o")
 release_point = NodePath("Release Point")
+drop_distance = -30.0
 metadata/_edit_group_ = true
 
-[node name="Release Point" type="Node2D" parent="ProjectileAttackComponent" unique_id=1242999080]
-position = Vector2(-3, -20)
+[node name="Release Point" type="Node2D" parent="ProjectileAttackComponent" unique_id=2134431153]
+position = Vector2(3, -40)
 
 [node name="Projectile Kill Plane" type="Area2D" parent="." unique_id=747189601 node_paths=PackedStringArray("tower")]
 script = ExtResource("6_15tym")
