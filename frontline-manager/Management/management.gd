@@ -15,7 +15,7 @@ func _ready():
 	if len(Global.towers_owned) == 0: spawn_initial_towers()
 
 func _on_start_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://Main/prototype.tscn")
+	get_tree().change_scene_to_file("uid://c2d5ajn2f78bg")
 	Global.towers_unplaced = Global.towers_selected
 
 func spawn_initial_towers():

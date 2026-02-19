@@ -62,7 +62,7 @@ enum StatusEffects {
 }
 @export var regen_timer: Timer
 @export var regen_tick_timer: Timer
-var cooldown_done := false
+var cooldown_done := true
 
 var stats
 
@@ -76,13 +76,14 @@ func _ready():
 	cooldown_timer.start()
 	enemy_detection.enemy_detected.connect(enemy_detected)
 	#sprite.animation_finished.connect(_on_animated_sprite_2d_animation_finished)
-	#cooldown_timer.timeout.connect(_on_cooldown_timeout)
+	cooldown_timer.timeout.connect(_on_cooldown_timeout)
 	regen_timer.timeout.connect(_on_regen_timeout)
 	regen_tick_timer.timeout.connect(_on_regen_tick_timeout)
 	self.mouse_entered.connect(_mouse_entered)
 	self.mouse_exited.connect(_mouse_exited)
-	lane = floor(global_position.y/Global.lane_width)
-	print("lane:" + str(lane))
+	# TESTIN
+#	if ammunition: ammo = 100
+
 func damage(damage_info: AttackInfo):
 	sprite.play("hurt")
 	health -= damage_info.damage
@@ -96,14 +97,18 @@ func die():
 	queue_free()
 	#Placeholder, surely there's a better thing to do when they die
 func enemy_detected():
+	print("DETECTED")
+	print(str(cooldown_length) + " b " + str(cooldown_timer.wait_time))
 	if cooldown_done:
 		attack()
 
 func attack():
+	if ammunition: print("ATTACKING")
 	if ammunition != null: #Check if it uses ammunition
 		if ammo <= 0: #Check if ammo
 			return
 		ammo -= 1
+	if ammunition: print("STILL ATTACKING")
 	cooldown_done = false
 	var attack_info = TowerAttackInfo.new()
 	attack_info.damage_multiplier = damage_dropoff.sample(min(float(stamina)/float(max_stamina),1.0))
@@ -118,6 +123,7 @@ func attack():
 
 
 func _on_cooldown_timeout() -> void:
+	print("COOLDOWN DONE")
 	if enemy_detection.enemy_count >= 1:
 		attack()
 	else:
@@ -132,7 +138,7 @@ func _on_regen_tick_timeout() -> void:
 		regen_tick_timer.start()
 
 func _on_animated_sprite_2d_animation_finished() -> void:
-	if sprite.animation == "attack":
+	if sprite.animation == "attack" or sprite.animation == "hurt":
 		if stamina >=50: sprite.play("idle")
 		else: sprite.play ("tired_idle")
 	pass # Replace with function body.

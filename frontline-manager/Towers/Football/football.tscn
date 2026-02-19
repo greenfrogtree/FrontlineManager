@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://cc48hmw3pptjk"]
 
 [ext_resource type="Script" uid="uid://e73jg7lxuj5i" path="res://Custom Classes/horizontal_projectile_base.gd" id="1_onxly"]
-[ext_resource type="Texture2D" uid="uid://dm5gei1pfdkfv" path="res://Assets/Placeholders/Placeholder1616(3).png" id="2_osvy6"]
+[ext_resource type="Texture2D" uid="uid://bfy4d0c6gnqwy" path="res://Assets/Towers/Football/FootBall.png" id="2_osvy6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yvwos"]
 radius = 18.248287
 
 [node name="TennisBall" type="RigidBody2D" unique_id=80238351 node_paths=PackedStringArray("hurt_box", "sprite") groups=["projectile"]]
+collision_layer = 2
+collision_mask = 2
 can_sleep = false
 script = ExtResource("1_onxly")
 hurt_box = NodePath("HurtBox")

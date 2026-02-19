@@ -19,7 +19,7 @@ point_count = 3
 script = ExtResource("3_u3dnv")
 id = 4
 ui_icon = ExtResource("4_sn0gj")
-starting_quanitity = 10
+starting_quanitity = 40
 metadata/_custom_type_script = "uid://cdgt18mt78tub"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o2rlv"]
@@ -62,7 +62,7 @@ shape = SubResource("CircleShape2D_o2rlv")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=844978361]
 position = Vector2(-3, -36)
 sprite_frames = ExtResource("2_78x5o")
-animation = &"hurt"
+animation = &"tired_idle"
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1490932895]
 offset_left = -50.0
@@ -102,8 +102,9 @@ position = Vector2(124, -17.25)
 shape = SubResource("RectangleShape2D_u3wxn")
 
 [node name="ProjectileAttackComponent" type="RayCast2D" parent="." unique_id=935811185 node_paths=PackedStringArray("tower_base", "release_point")]
-position = Vector2(-1, -13)
-target_position = Vector2(259, 1)
+position = Vector2(1, -17)
+target_position = Vector2(258, 0)
+collision_mask = 2
 script = ExtResource("4_ghd7w")
 attack_distance = 250.0
 max_height = 20.0
@@ -113,11 +114,11 @@ base_damage = 50
 tower_base = NodePath("..")
 projectile = ExtResource("5_78x5o")
 release_point = NodePath("Release Point")
-drop_distance = -40.0
+drop_distance = -30.0
 metadata/_edit_group_ = true
 
-[node name="Release Point" type="Node2D" parent="ProjectileAttackComponent" unique_id=1242999080]
-position = Vector2(8, -48)
+[node name="Release Point" type="Node2D" parent="ProjectileAttackComponent" unique_id=2134431153]
+position = Vector2(3, -40)
 
 [node name="Projectile Kill Plane" type="Area2D" parent="." unique_id=747189601 node_paths=PackedStringArray("tower")]
 script = ExtResource("6_15tym")

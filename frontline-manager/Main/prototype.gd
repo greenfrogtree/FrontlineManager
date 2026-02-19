@@ -50,8 +50,6 @@ func _input(_event: InputEvent) -> void:
 		change_tower(-1)
 	if object and Input.is_action_just_pressed("next"):
 		change_tower(1)
-	
-	print(isValid)
 
 
 func tower_placement():
@@ -99,7 +97,6 @@ func _check_and_highlight_cells():
 			cell.change_color(Color.CRIMSON)
 		else:
 			cell.change_color(Color.GREEN)
-			print(isValid)
 	return isValid
 
 

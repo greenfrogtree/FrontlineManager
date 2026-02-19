@@ -17,6 +17,7 @@ var speed
 func _ready() -> void:
 	if manual_resource != null:
 		load_enemy(manual_resource)
+	print("enemylane: " + str(lane))
 		
 func spawn(spawn_lane: int, lane_manager):
 	laneManager = lane_manager
@@ -45,8 +46,8 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	
 func damage(damage_info: AttackInfo):
-	print("Damaged, new health:" + str(health) + "damage:" + str(damage_info.damage))
 	health -= damage_info.damage
+	print("Damaged, new health:" + str(health) + "damage:" + str(damage_info.damage))
 	if health <= 0:
 		die()
 		

@@ -17,7 +17,6 @@ func _on_hurt_box_body_entered(body: Node2D) -> void:
 		if damage_argument: body.damage(damage_argument)
 		die()
 
-	pass # Replace with function body.
 func die():
 	queue_free()
 

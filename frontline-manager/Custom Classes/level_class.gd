@@ -3,8 +3,8 @@ class_name LevelClass
 @export var events: Array[event_resource]
 @export var player: CharacterBody2D
 @export var lane_manager: LaneManager
-@export var lane_grid: grid
-#region grid
+@export var lane_grid: GridContainer
+
 var isValid = false
 var object
 var objectpos
@@ -14,30 +14,8 @@ var hover_update_timer = 0.0
 var hover_update_interval = 0.016
 var grid_size: Vector2
 var tower_place_index = 0
-#endregion
-
-func start_waves():
-	for event in events:
-		await get_tree().create_timer(event.start_delay).timeout
-		match event.event_type:
-			Constants.EventTypes.WAVE:
-				for enemy in event.wave.enemies:
-					await get_tree().create_timer(enemy.start_delay).timeout
-					#spawn stuff here
-					var new_enemy = Loader.ENEMY_DICT[enemy.id].instantiate()
-					new_enemy.spawn(enemy.lane, lane_manager)
-					add_child(new_enemy)
-					await get_tree().create_timer(enemy.end_delay).timeout	
-				await get_tree().create_timer(event.wave.end_delay).timeout
-		await get_tree().create_timer(event.end_delay).timeout	
-
-
-func _ready():
+func _ready() -> void:
 	grid_size = Vector2(lane_grid.cellWidth, lane_grid.cellHeight)
-	
-	#not sure if this is it
-	Global.lane_width = lane_grid.width
-	start_waves()
 
 func _process(delta: float) -> void:
 	hover_update_timer += delta
@@ -51,18 +29,19 @@ func _input(_event: InputEvent) -> void:
 		tower_placement()
 	if Input.is_action_just_pressed("Select") and isValid:
 		_place_placement(objectpos)
+		if Global.towers_unplaced.size() <=0:
+			start_waves()
 	if object and Input.is_action_just_pressed("prev"):
 		change_tower(-1)
 	if object and Input.is_action_just_pressed("next"):
 		change_tower(1)
-	
 	print(isValid)
 
 
 func tower_placement():
 	if len(Global.towers_unplaced) == 0: return
 	tower_place_index = 0
-	var newobj = preload("res://tower_preview.tscn")
+	var newobj = load("res://tower_preview.tscn")
 	var instobj = newobj.instantiate()
 	instobj.update_tower(Global.towers_unplaced[tower_place_index])
 	add_child(instobj)
@@ -72,8 +51,6 @@ func tower_placement():
 func change_tower(change):
 	tower_place_index = (tower_place_index + change) % len(Global.towers_unplaced)
 	object.update_tower(Global.towers_unplaced[tower_place_index])
-
-
 
 func _get_target_cell(targetPos):
 	for child:Control in lane_grid.get_children():
@@ -94,7 +71,6 @@ func _get_object_cells() -> Array:
 			
 	return cells
 
-#check if any cells are valid using object rect variable (located in towerprev scene)
 func _check_and_highlight_cells():
 	isValid = true
 	
@@ -112,6 +88,7 @@ func _check_and_highlight_cells():
 
 func _place_placement(objectposreal):
 	Global.towers_unplaced.erase(object.tower)
+	
 	object.set_on_place(objectposreal)
 	object = null
 	isValid = null
@@ -121,8 +98,8 @@ func _place_placement(objectposreal):
 		cell.full = true
 	
 	_reset_highlight()
-	
 
+	
 
 func _update_hover_effects() -> void:
 	if not object: return
@@ -136,3 +113,18 @@ func _update_hover_effects() -> void:
 		_reset_highlight()
 		objectCells = _get_object_cells()
 		isValid = _check_and_highlight_cells()
+
+func start_waves():
+	for event in events:
+		await get_tree().create_timer(event.start_delay).timeout
+		match event.event_type:
+			Constants.EventTypes.WAVE:
+				for enemy in event.wave.enemies:
+					await get_tree().create_timer(enemy.start_delay).timeout
+					#spawn stuff here
+					var new_enemy = Loader.ENEMY_DICT[enemy.id].instantiate()
+					new_enemy.spawn(enemy.lane, lane_manager)
+					add_child(new_enemy)
+					await get_tree().create_timer(enemy.end_delay).timeout	
+				await get_tree().create_timer(event.wave.end_delay).timeout
+		await get_tree().create_timer(event.end_delay).timeout	

@@ -5,24 +5,47 @@
 [ext_resource type="Script" uid="uid://bk32s7en60knk" path="res://Waves/Custom Resources/enemy_spawn_resource.gd" id="3_jf6cx"]
 [ext_resource type="Script" uid="uid://skpnk5113shl" path="res://Waves/Custom Resources/wave_resource.gd" id="4_uggpu"]
 [ext_resource type="PackedScene" uid="uid://b3ufs2njognn" path="res://Player/player.tscn" id="5_83lwt"]
-[ext_resource type="PackedScene" uid="uid://c4d5v7eohlfl" path="res://Towers/Tennis/tennis_ball.tscn" id="5_cowf4"]
-[ext_resource type="PackedScene" uid="uid://by5cr47y56030" path="res://Items/Item.tscn" id="6_cowf4"]
 [ext_resource type="Script" uid="uid://sl8yj78oul4" path="res://Items/Inventory/inventory_display.gd" id="7_pri30"]
-[ext_resource type="Resource" uid="uid://beokrfg2oka00" path="res://Items/Resources/energydrink.tres" id="8_1ili4"]
-[ext_resource type="Script" uid="uid://c7a2h6ywodkid" path="res://Items/Resources/item_resource.gd" id="9_1ili4"]
-[ext_resource type="Texture2D" uid="uid://s8wkg8qggdtb" path="res://Assets/Towers/Football/FootballIcon.png" id="10_gjiwu"]
 [ext_resource type="PackedScene" uid="uid://0v0b6g434rns" path="res://Lanes/grid.tscn" id="10_gtl2i"]
 [ext_resource type="Script" uid="uid://dx3kvj2f6pdfm" path="res://Custom Classes/lane_manager.gd" id="11_85qn2"]
-[ext_resource type="PackedScene" uid="uid://b4hixv38ljsa5" path="res://Towers/Football/football_player.tscn" id="12_cowf4"]
 
 [sub_resource type="Resource" id="Resource_jf6cx"]
 script = ExtResource("3_jf6cx")
+end_delay = 2
+lane = 1
+id = 1
+metadata/_custom_type_script = "uid://bk32s7en60knk"
+
+[sub_resource type="Resource" id="Resource_uh4ao"]
+script = ExtResource("3_jf6cx")
+end_delay = 2
+id = 1
+metadata/_custom_type_script = "uid://bk32s7en60knk"
+
+[sub_resource type="Resource" id="Resource_f48sq"]
+script = ExtResource("3_jf6cx")
+end_delay = 2
+lane = 2
+id = 1
+metadata/_custom_type_script = "uid://bk32s7en60knk"
+
+[sub_resource type="Resource" id="Resource_4faj4"]
+script = ExtResource("3_jf6cx")
+end_delay = 2
+lane = 3
+id = 1
+metadata/_custom_type_script = "uid://bk32s7en60knk"
+
+[sub_resource type="Resource" id="Resource_83lwt"]
+script = ExtResource("3_jf6cx")
+end_delay = 2
+lane = 4
 id = 1
 metadata/_custom_type_script = "uid://bk32s7en60knk"
 
 [sub_resource type="Resource" id="Resource_w8q7j"]
 script = ExtResource("4_uggpu")
-enemies = Array[ExtResource("3_jf6cx")]([SubResource("Resource_jf6cx")])
+enemies = Array[ExtResource("3_jf6cx")]([SubResource("Resource_jf6cx"), SubResource("Resource_uh4ao"), SubResource("Resource_f48sq"), SubResource("Resource_4faj4"), SubResource("Resource_83lwt")])
 metadata/_custom_type_script = "uid://skpnk5113shl"
 
 [sub_resource type="Resource" id="Resource_8dhk6"]
@@ -30,30 +53,17 @@ script = ExtResource("2_8dhk6")
 wave = SubResource("Resource_w8q7j")
 metadata/_custom_type_script = "uid://c1if6kcxuwobk"
 
-[sub_resource type="Resource" id="Resource_gtl2i"]
-script = ExtResource("9_1ili4")
-name = "Football"
-id = 4
-sprite = ExtResource("10_gjiwu")
-description = "Football for football player"
-metadata/_custom_type_script = "uid://c7a2h6ywodkid"
-
-[node name="LevelClass" type="Node2D" unique_id=392801668 node_paths=PackedStringArray("player", "lane_manager")]
+[node name="LevelClass" type="Node2D" unique_id=392801668 node_paths=PackedStringArray("player", "lane_manager", "lane_grid")]
 script = ExtResource("1_gr3ky")
 events = Array[ExtResource("2_8dhk6")]([SubResource("Resource_8dhk6")])
 player = NodePath("CharacterBody2D")
 lane_manager = NodePath("LaneManager")
+lane_grid = NodePath("LaneGrid")
 metadata/_custom_type_script = "uid://bljmensxchkwn"
-
-[node name="TennisBall" parent="." unique_id=1008245091 instance=ExtResource("5_cowf4")]
-position = Vector2(44, 6)
 
 [node name="CharacterBody2D" parent="." unique_id=2016112260 instance=ExtResource("5_83lwt")]
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1939628721]
-
-[node name="Node2D" parent="." unique_id=307617068 instance=ExtResource("6_cowf4")]
-position = Vector2(244, 133)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2008222540]
 
@@ -83,41 +93,21 @@ grow_horizontal = 0
 grow_vertical = 0
 script = ExtResource("7_pri30")
 
-[node name="Node2D2" parent="." unique_id=1214038549 instance=ExtResource("6_cowf4")]
-position = Vector2(205, 163)
-item_info = SubResource("Resource_gtl2i")
-
-[node name="Node2D3" parent="." unique_id=1621642846 instance=ExtResource("6_cowf4")]
-position = Vector2(264, 198)
-
-[node name="Node2D4" parent="." unique_id=498405856 instance=ExtResource("6_cowf4")]
-position = Vector2(298, 160)
-item_info = ExtResource("8_1ili4")
-
-[node name="LaneGrid" parent="." unique_id=2101675032 instance=ExtResource("10_gtl2i")]
-offset_left = 451.0
-offset_top = -1.0
-offset_right = 491.0
-offset_bottom = 39.0
-
 [node name="Timer" type="Timer" parent="." unique_id=233280004]
 wait_time = 3.0
 autostart = true
 
-[node name="grid" parent="." unique_id=1139807693 instance=ExtResource("10_gtl2i")]
-offset_bottom = 270.0
-columns = 20
-width = 20
-cellWidth = 64
-cellHeight = 64
-
 [node name="LaneManager" type="Node2D" parent="." unique_id=1111979378]
 position = Vector2(475, 1)
 script = ExtResource("11_85qn2")
-number_of_lanes = 3
-lane_seperation = 40
-spawn_offset = 20
+number_of_lanes = 5
+lane_seperation = 55
 metadata/_custom_type_script = "uid://dx3kvj2f6pdfm"
 
-[node name="FootballPlayer" parent="." unique_id=829650607 instance=ExtResource("12_cowf4")]
-position = Vector2(10, 24)
+[node name="LaneGrid" parent="." unique_id=378323255 instance=ExtResource("10_gtl2i")]
+offset_right = 490.0
+offset_bottom = 271.0
+columns = 9
+width = 9
+cellWidth = 50
+cellHeight = 50

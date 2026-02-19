@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://cpgm74r7vh1wb"]
 
 [ext_resource type="Script" uid="uid://dt400x0h0yhlp" path="res://Custom Classes/tower_base.gd" id="1_hhplu"]
+[ext_resource type="Script" uid="uid://cdgt18mt78tub" path="res://Towers/Ammunition/ammunition_resource.gd" id="2_3i50o"]
 [ext_resource type="SpriteFrames" uid="uid://bwhq3736c82sw" path="res://Assets/Towers/Tennis/tennis_sprite_frames.tres" id="2_swfol"]
+[ext_resource type="Texture2D" uid="uid://d3phmf0hphk3a" path="res://Assets/Towers/Tennis/Tennisballicon.png" id="3_kkbhm"]
 [ext_resource type="Script" uid="uid://cm5f3w07svn7" path="res://Towers/Scripts/enemy_detection.gd" id="4_lu2yw"]
 [ext_resource type="Script" uid="uid://divogkj31yece" path="res://projectile_attack_component.gd" id="5_41esv"]
 [ext_resource type="PackedScene" uid="uid://c4d5v7eohlfl" path="res://Towers/Tennis/tennis_ball.tscn" id="6_2kxto"]
@@ -16,6 +18,13 @@ _limits = [0.0, 10.0, 0.0, 1.0]
 _data = [Vector2(0.10120068, 10), 0.0, 0.0, 0, 0, Vector2(0.43910804, 1.8954659), -5.8203306, -5.8203306, 0, 0, Vector2(1, 0.87216663), 0.0, 0.0, 0, 0]
 point_count = 3
 
+[sub_resource type="Resource" id="Resource_fir0r"]
+script = ExtResource("2_3i50o")
+id = 3
+ui_icon = ExtResource("3_kkbhm")
+starting_quanitity = 10
+metadata/_custom_type_script = "uid://cdgt18mt78tub"
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_o2rlv"]
 radius = 9.0
 
@@ -25,7 +34,7 @@ size = Vector2(397, 33.75)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hwvhx"]
 size = Vector2(610.5, 11)
 
-[node name="TennisPlayer" type="StaticBody2D" unique_id=1523645643 node_paths=PackedStringArray("health_bar", "stamina_bar", "sprite", "collision", "cooldown_timer", "enemy_detection", "attack_component", "regen_timer", "regen_tick_timer")]
+[node name="TennisPlayer" type="StaticBody2D" unique_id=1523645643 node_paths=PackedStringArray("health_bar", "stamina_bar", "ammo_bar", "sprite", "collision", "cooldown_timer", "enemy_detection", "attack_component", "regen_timer", "regen_tick_timer")]
 script = ExtResource("1_hhplu")
 max_health = 100
 max_stamina = 100
@@ -35,8 +44,10 @@ damage_dropoff = SubResource("Curve_i258q")
 cooldown_dropoff = SubResource("Curve_lvqyx")
 tower_type = 3
 accepted_items = Array[int]([0, 1, 2, 3])
+ammunition = SubResource("Resource_fir0r")
 health_bar = NodePath("HealthBar")
 stamina_bar = NodePath("StaminaBar")
+ammo_bar = NodePath("AmmoBar")
 sprite = NodePath("AnimatedSprite2D")
 collision = NodePath("CollisionShape2D")
 cooldown_timer = NodePath("Cooldown")
@@ -72,6 +83,13 @@ offset_bottom = 20.0
 mouse_filter = 1
 show_percentage = false
 
+[node name="AmmoBar" type="GridContainer" parent="." unique_id=1437694780]
+offset_left = -47.0
+offset_top = 21.0
+offset_right = 60.0
+offset_bottom = 40.0
+columns = 20
+
 [node name="Cooldown" type="Timer" parent="." unique_id=1961211286]
 
 [node name="RegenTimer" type="Timer" parent="." unique_id=1307400493]
@@ -89,6 +107,7 @@ shape = SubResource("RectangleShape2D_u3wxn")
 [node name="ProjectileAttackComponent" type="RayCast2D" parent="." unique_id=1381466947 node_paths=PackedStringArray("tower_base")]
 position = Vector2(0, -12)
 target_position = Vector2(386, -7)
+collision_mask = 2
 script = ExtResource("5_41esv")
 attack_distance = 250.0
 max_height = 20.0
