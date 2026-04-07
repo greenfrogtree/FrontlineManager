@@ -1,31 +1,31 @@
 [gd_scene format=3 uid="uid://bb15hqy18sybf"]
 
-[ext_resource type="Script" path="res://Main/level_end_modal.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dt3o3vikggm5m" path="res://Screens/level_end_modal.gd" id="1_ljvw4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.1, 0.1, 0.15, 0.95)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.4, 0.4, 0.5, 1.0)
+border_color = Color(0.4, 0.4, 0.5, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
-bg_color = Color(0.2, 0.3, 0.5, 1.0)
+bg_color = Color(0.2, 0.3, 0.5, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="LevelEndModal" type="CanvasLayer"]
+[node name="LevelEndModal" type="CanvasLayer" unique_id=483596355]
 layer = 10
-script = ExtResource("1_script")
+script = ExtResource("1_ljvw4")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1533642937]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -33,7 +33,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1296941874]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -48,19 +48,19 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1047527665]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="MessageLabel" type="Label" parent="PanelContainer/VBoxContainer"]
+[node name="MessageLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=914968626]
 layout_mode = 2
 text = "Level Complete!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ReturnButton" type="Button" parent="PanelContainer/VBoxContainer"]
-layout_mode = 2
+[node name="ReturnButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1290348217]
 custom_minimum_size = Vector2(120, 30)
-text = "Return to Menu"
+layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "Return to Menu"

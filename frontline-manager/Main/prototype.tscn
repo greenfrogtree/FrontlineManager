@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://c1if6kcxuwobk" path="res://Waves/Custom Resources/event_resource.gd" id="10_q8gw3"]
 [ext_resource type="Script" uid="uid://bk32s7en60knk" path="res://Waves/Custom Resources/enemy_spawn_resource.gd" id="11_bjx1q"]
 [ext_resource type="Script" uid="uid://skpnk5113shl" path="res://Waves/Custom Resources/wave_resource.gd" id="12_ac86j"]
-[ext_resource type="PackedScene" uid="uid://bb15hqy18sybf" path="res://Main/level_end_modal.tscn" id="13_modal1"]
+[ext_resource type="PackedScene" uid="uid://bb15hqy18sybf" path="res://Screens/level_end_modal.tscn" id="13_modal1"]
 
 [sub_resource type="Resource" id="Resource_n25n8"]
 script = ExtResource("11_bjx1q")
