@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://sl8yj78oul4" path="res://Items/Inventory/inventory_display.gd" id="7_pri30"]
 [ext_resource type="PackedScene" uid="uid://0v0b6g434rns" path="res://Lanes/grid.tscn" id="10_gtl2i"]
 [ext_resource type="Script" uid="uid://dx3kvj2f6pdfm" path="res://Custom Classes/lane_manager.gd" id="11_85qn2"]
+[ext_resource type="PackedScene" uid="uid://bb15hqy18sybf" path="res://Main/level_end_modal.tscn" id="12_modal1"]
 
 [sub_resource type="Resource" id="Resource_jf6cx"]
 script = ExtResource("3_jf6cx")
@@ -111,3 +112,6 @@ columns = 9
 width = 9
 cellWidth = 50
 cellHeight = 50
+
+[node name="LevelEndModal" parent="." unique_id=999999999 instance=ExtResource("12_modal1")]
+visible = false

@@ -94,7 +94,8 @@ func damage(damage_info: AttackInfo):
 func die():
 	sprite.play("death")
 	await sprite.animation_finished
-	queue_free()
+	if is_inside_tree():
+		get_parent().remove_child(self)
 	#Placeholder, surely there's a better thing to do when they die
 func enemy_detected():
 	print("DETECTED")

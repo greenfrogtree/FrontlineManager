@@ -13,6 +13,7 @@ var tower_button = preload("uid://dri620k7wqbmn")
 
 func _ready():
 	if len(Global.towers_owned) == 0: spawn_initial_towers()
+	setup_tower_buttons()
 
 func _on_start_button_pressed() -> void:
 	get_tree().change_scene_to_file("uid://c2d5ajn2f78bg")
@@ -26,6 +27,8 @@ func spawn_initial_towers():
 	for i in range(3):
 		add_new_tower(Constants.Towers.TENNIS)
 	Global.towers_owned.shuffle()
+
+func setup_tower_buttons():
 	for tower in Global.towers_owned:
 		add_tower_button(tower)
 

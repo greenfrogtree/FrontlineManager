@@ -14,8 +14,31 @@ var hover_update_timer = 0.0
 var hover_update_interval = 0.016
 var grid_size: Vector2
 var tower_place_index = 0
+
+var total_enemies_spawned := 0
+var total_enemies_defeated := 0
+var level_ended := false
+
+@onready var level_end_modal: CanvasLayer = $LevelEndModal
 func _ready() -> void:
 	grid_size = Vector2(lane_grid.cellWidth, lane_grid.cellHeight)
+	SignalBus.level_complete.connect(_on_level_complete)
+	SignalBus.level_failed.connect(_on_level_failed)
+
+func _on_level_complete():
+	if level_ended: return
+	level_ended = true
+	level_end_modal.show_modal("Level Complete!")
+
+func _on_level_failed():
+	if level_ended: return
+	level_ended = true
+	level_end_modal.show_modal("Level Failed!")
+
+func register_enemy_defeated():
+	total_enemies_defeated += 1
+	if total_enemies_defeated >= total_enemies_spawned and total_enemies_spawned > 0:
+		SignalBus.level_complete.emit()
 
 func _process(delta: float) -> void:
 	hover_update_timer += delta
@@ -121,10 +144,11 @@ func start_waves():
 			Constants.EventTypes.WAVE:
 				for enemy in event.wave.enemies:
 					await get_tree().create_timer(enemy.start_delay).timeout
-					#spawn stuff here
 					var new_enemy = Loader.ENEMY_DICT[enemy.id].instantiate()
 					new_enemy.spawn(enemy.lane, lane_manager)
+					new_enemy.level = self
 					add_child(new_enemy)
-					await get_tree().create_timer(enemy.end_delay).timeout	
+					total_enemies_spawned += 1
+					await get_tree().create_timer(enemy.end_delay).timeout
 				await get_tree().create_timer(event.wave.end_delay).timeout
-		await get_tree().create_timer(event.end_delay).timeout	
+		await get_tree().create_timer(event.end_delay).timeout
