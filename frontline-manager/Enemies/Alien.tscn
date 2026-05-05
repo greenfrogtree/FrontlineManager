@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://c220bq6h26ccd"]
 
 [ext_resource type="Script" uid="uid://cp202c61jfrkq" path="res://Enemies/enemy_sample.gd" id="1_j2bhm"]
-[ext_resource type="Resource" uid="uid://cxldkyceihred" path="res://Enemies/Resources/alien.tres" id="2_j2bhm"]
-[ext_resource type="Texture2D" uid="uid://hmg8akffkiqo" path="res://icon.svg" id="3_x3i2j"]
+[ext_resource type="Texture2D" uid="uid://h5qamkg846fx" path="res://Assets/Enemies/ShootAlienWalk.png" id="2_ak6ke"]
+[ext_resource type="Texture2D" uid="uid://cob64g3vhl7bp" path="res://Assets/Enemies/ShootAlienAttack.png" id="2_j2bhm"]
+[ext_resource type="Texture2D" uid="uid://uwmhi2thxh6n" path="res://Assets/Enemies/ShootAlienDeath.png" id="3_x3i2j"]
+[ext_resource type="Texture2D" uid="uid://pvgqa76pfvp2" path="res://Assets/Enemies/ShootAlienHit.png" id="4_y5ppe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c4avy"]
 size = Vector2(32, 32)
@@ -10,15 +12,128 @@ size = Vector2(32, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aj2i8"]
 size = Vector2(20, 31.5)
 
+[sub_resource type="Animation" id="Animation_j2bhm"]
+resource_name = "idle"
+
+[sub_resource type="Animation" id="Animation_ca704"]
+resource_name = "new_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x3i2j"]
+_data = {
+&"idle": SubResource("Animation_j2bhm"),
+&"new_animation": SubResource("Animation_ca704")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ca704"]
+atlas = ExtResource("2_j2bhm")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3i2j"]
+atlas = ExtResource("2_j2bhm")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1kp1"]
+atlas = ExtResource("2_j2bhm")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_luc1n"]
+atlas = ExtResource("2_j2bhm")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5ajd"]
+atlas = ExtResource("3_x3i2j")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7e0qn"]
+atlas = ExtResource("3_x3i2j")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ganlo"]
+atlas = ExtResource("3_x3i2j")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7qsv"]
+atlas = ExtResource("4_y5ppe")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpfyv"]
+atlas = ExtResource("4_y5ppe")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5ppe"]
+atlas = ExtResource("2_ak6ke")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2w7y"]
+atlas = ExtResource("2_ak6ke")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x1kp1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ca704")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3i2j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x1kp1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_luc1n")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5ajd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7e0qn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ganlo")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v7qsv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpfyv")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5ppe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2w7y")
+}],
+"loop": false,
+"name": &"walk",
+"speed": 5.0
+}]
+
 [node name="enemy" type="CharacterBody2D" unique_id=787598711 groups=["enemy"]]
 collision_layer = 3
 script = ExtResource("1_j2bhm")
-manual_resource = ExtResource("2_j2bhm")
+health = 100
+stat_damage = 5
+speed = 100
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=854465937 groups=["enemy"]]
 position = Vector2(0, -15)
 scale = Vector2(0.25, 0.25)
-texture = ExtResource("3_x3i2j")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=917556128 groups=["enemy"]]
 position = Vector2(0, -15)
@@ -32,5 +147,13 @@ shape = SubResource("RectangleShape2D_aj2i8")
 
 [node name="Timer" type="Timer" parent="." unique_id=1015618121]
 autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=757630088]
+libraries/ = SubResource("AnimationLibrary_x3i2j")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1891371057 groups=["enemy"]]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_x1kp1")
+animation = &"walk"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
